@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fil" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APPo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9ef;--card:#fff;--ink:#24352f;--head:#2f5d50;--teal:#1e7a72;--mut:#5f6f68;--bd:#e6e4cf;--l1:#b4eb9b;--l2:#cbe35c;--yel:#f6ec84;--yi:#3b3a10;--gray:#dcdcd6;--on:#1d3a2f;--red:#a3201b;--redbg:#fde3e1;--amb:#7a5200;--ambbg:#fff1cf;--grn:#1d6b35;--grnbg:#e0f2e5;--fs:19px}
+:root[data-theme="dark"]{--bg:#0f1815;--card:#18251f;--ink:#eef3e6;--head:#b9ecd0;--teal:#7fd6c9;--mut:#a7b5ad;--bd:#27372f;--gray:#33403a;--red:#ffb3ad;--redbg:#40201e;--amb:#ffd37a;--ambbg:#3a2e10;--grn:#9fe0b2;--grnbg:#16301f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--card:#18251f;--ink:#eef3e6;--head:#b9ecd0;--teal:#7fd6c9;--mut:#a7b5ad;--bd:#27372f;--gray:#33403a;--red:#ffb3ad;--redbg:#40201e;--amb:#ffd37a;--ambbg:#3a2e10;--grn:#9fe0b2;--grnbg:#16301f}}
+:root.hc{--ink:#000;--mut:#1a1a1a;--bd:#000;--head:#12362b}
+:root[data-theme="dark"].hc{--ink:#fff;--mut:#eee;--bd:#fff;--head:#d6ffe6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#d8d6c4;color:var(--ink);font:400 var(--fs)/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;align-items:center}
+:root[data-theme="dark"] body{background:#050807}
+#phone{width:100%;height:100%;max-width:410px;max-height:880px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+@media (min-width:520px){#phone{height:min(880px,96vh);border-radius:42px;border:10px solid #151a1c;box-shadow:0 20px 60px rgba(0,0,0,.3)}}
+.proto{font-size:12px;text-align:center;background:#ece8b4;color:#4a4a1a;padding:5px 10px}
+#top{display:flex;align-items:center;padding:12px 22px 4px}
+#top h1{flex:1;margin:0;font-size:1.3em;font-weight:700;color:var(--head);letter-spacing:-.02em}
+#view{flex:1;overflow-y:auto;padding:6px 22px 24px}
+.tab{display:none}.tab.on{display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.btn{min-height:56px;border-radius:28px;padding:10px 20px;background:var(--card);border:2px solid var(--bd);font-weight:700;color:var(--head);display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn.p{background:var(--l1);border-color:transparent;color:var(--on)}
+.btn.sm{min-height:48px;padding:8px 16px;font-size:.9em}
+.icb{width:48px;height:48px;flex:none;border-radius:50%;background:var(--card);border:2px solid var(--bd);color:var(--head);display:grid;place-items:center}
+.icb.p{background:var(--l1);border-color:transparent;color:var(--on)}
+h1.g{font-size:1.9em;line-height:1.15;color:var(--head);margin:18px 0 18px;letter-spacing:-.02em}
+hr{border:0;border-top:1.5px solid var(--l2);margin:0 -22px 18px;opacity:.6}
+h2{font-size:1.2em;color:var(--head);margin:0 0 10px;letter-spacing:-.01em}h3{font-size:.95em;color:var(--teal);margin:14px 0 8px}
+p{margin:0 0 10px}.note{font-size:.78em;color:var(--mut)}
+.card{background:var(--card);border-radius:26px;padding:18px;margin:0 0 14px;border:1.5px solid var(--bd)}
+.segs{display:flex;gap:8px}.segs>div{flex:1;min-width:0}
+.pill{height:26px;border-radius:13px;background:var(--gray);position:relative}
+.pill.f{background:var(--l1)}
+.pill:after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--teal);opacity:.7}
+.tm{font-size:.82em;color:var(--teal);margin-top:6px;display:flex;gap:4px;align-items:center;font-weight:500}.tm.nx{font-size:.7em;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.2}
+.tm svg{color:#4cc41f}
+.scr{display:flex;align-items:center;gap:14px;color:var(--head)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.tile{background:var(--card);border:1.5px solid var(--bd);border-radius:26px;padding:16px;text-align:left;min-height:138px;display:flex;flex-direction:column;gap:6px;color:var(--head)}
+.tile .ib{width:48px;height:48px;border-radius:50%;background:var(--l1);color:var(--on);display:grid;place-items:center;margin-bottom:4px}
+.tile b{line-height:1.2}.tile span{font-size:.78em;color:var(--mut);line-height:1.3}
+.tile.sg{grid-column:1/-1;background:var(--head);border:0;min-height:0;flex-direction:row;align-items:center;gap:14px;color:var(--bg)}
+.tile.sg span{color:inherit;opacity:.85}
+.rem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.rem:last-child{border:0}
+.chk{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--teal);display:grid;place-items:center;color:transparent;flex:none}
+.chk.on{background:var(--l1);border-color:transparent;color:var(--on)}
+.tag{display:inline-flex;gap:6px;align-items:center;padding:6px 14px;border-radius:20px;font-weight:700;font-size:.92em}
+.ok{background:var(--grnbg);color:var(--grn)}.warn{background:var(--ambbg);color:var(--amb)}.bad{background:var(--redbg);color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.row>.btn{flex:1 1 130px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.chips .btn{white-space:nowrap;flex:none}
+textarea,input[type=time],.in{font:inherit;width:100%;padding:12px 16px;border-radius:20px;border:2px solid var(--bd);background:var(--card);color:var(--ink)}
+.bub{padding:12px 16px;border-radius:22px;margin:8px 0;max-width:92%}.me{background:var(--head);color:var(--bg);margin-left:auto;border-bottom-right-radius:6px}.ap{background:var(--card);border:1.5px solid var(--bd);border-bottom-left-radius:6px}
+.post{border-radius:24px;border:1.5px solid var(--bd);background:var(--card);padding:16px;margin-bottom:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--head);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.acts .btn{flex-direction:column;min-height:84px;border-radius:24px;gap:4px;font-size:.88em}
+.player{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card);border:1.5px solid var(--bd);border-radius:32px;padding:8px 10px}
+.bar{height:16px;border-radius:8px;background:var(--l1);display:inline-block;vertical-align:middle}
+#dock{position:sticky;bottom:-24px;margin:10px -22px -24px;background:var(--bg);border-top:1.5px solid var(--bd);padding:8px 14px}
+#dk,#szb{display:flex;align-items:center;gap:10px}#szb{display:none}#dock.sz #dk{display:none}#dock.sz #szb{display:flex}
+.yel{flex:1.15;min-height:56px;border-radius:28px;background:var(--yel);color:var(--yi);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 14px;font-size:.92em;line-height:1.15}
+.mic{flex:1;min-height:56px;border-radius:28px;background:var(--l1);color:var(--on);font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 14px;font-size:.92em}
+#szb .btn{flex:1;min-height:56px;padding:6px 8px}#szb .ok2{flex:1.5}
+nav{display:flex;border-top:1px solid var(--bd);background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;min-height:62px;border-radius:20px;color:var(--mut);font-weight:500}
+nav button.on{color:var(--on);background:var(--l1);font-weight:700}
+#sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:20}
+#sheet.on{display:flex}#sc{background:var(--bg);width:100%;max-height:85%;overflow-y:auto;border-radius:30px 30px 0 0;padding:22px}
+#toast{position:absolute;left:16px;right:16px;bottom:92px;background:var(--head);color:var(--bg);border-radius:20px;padding:14px 18px;display:none;z-index:30}
+#onb{position:absolute;inset:0;background:var(--bg);z-index:40;padding:28px 22px;overflow-y:auto}
+.pulse{width:84px;height:84px;border-radius:50%;background:var(--l1);color:var(--on);display:grid;place-items:center;margin:10px auto;animation:pl 1.4s infinite}
+@keyframes pl{50%{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+#cam{position:absolute;inset:0;background:#0b1210;z-index:50;display:none;flex-direction:column;color:#fff;padding-top:env(safe-area-inset-top,0px)}#cam.on{display:flex}
+.ctop{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;font-size:1.1em}
+.cb{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:transparent!important}
+#vf{flex:1;position:relative;margin:0 14px;border-radius:28px;overflow:hidden;background:#1b2a25}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#sim{position:absolute;inset:0;display:grid;place-items:center;background:#22322b}
+.fr i{position:absolute;width:46px;height:46px;border:5px solid var(--l1)}
+.fr i:nth-child(1){top:24px;left:24px;border-right:0;border-bottom:0;border-top-left-radius:18px}.fr i:nth-child(2){top:24px;right:24px;border-left:0;border-bottom:0;border-top-right-radius:18px}.fr i:nth-child(3){bottom:84px;left:24px;border-right:0;border-top:0;border-bottom-left-radius:18px}.fr i:nth-child(4){bottom:84px;right:24px;border-left:0;border-top:0;border-bottom-right-radius:18px}
+#vfmsg{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(0,0,0,.6);padding:10px 14px;border-radius:20px;font-size:.85em;text-align:center}
+.modes{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}.modes button{flex:none;min-height:48px;padding:8px 18px;border-radius:24px;background:rgba(255,255,255,.16);color:#fff;font-weight:500}.modes button.on{background:var(--l1);color:#1d3a2f;font-weight:700}
+.cbot{display:flex;align-items:center;justify-content:space-around;padding:4px 18px 8px}
+#shut{width:84px;height:84px;border-radius:50%;background:#fff;border:6px solid var(--l1);box-shadow:0 0 0 4px rgba(255,255,255,.25)}#shut:active{transform:scale(.94)}
+#cnote{text-align:center;font-size:.72em;opacity:.75;padding:0 18px calc(14px + env(safe-area-inset-bottom,0px))}
+#fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#ov{position:absolute;inset:0;background:var(--gray);z-index:25;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#ov.on{display:flex}
+.fbh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#1c5fd6;color:#fff}.fbh b{font-size:16px}.fbh .btn{min-height:40px;font-size:13px;padding:4px 14px;background:#fff;color:#1c5fd6;border:0}
+#feed{flex:1;overflow-y:auto;padding:10px 12px 40px}
+.hint{background:var(--yel);color:var(--yi);border-radius:16px;padding:10px 14px;font-size:13px;margin-bottom:10px}
+.fp{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.35;color:var(--ink)}
+.fp .fa{display:flex;gap:8px;align-items:center;margin-bottom:6px}.fp .av{width:34px;height:34px;font-size:14px}
+.fp .ph{height:100px;border-radius:10px;background:var(--gray);margin-top:8px}.fp .rx{display:flex;gap:18px;color:var(--mut);margin-top:8px;font-size:12px}
+#bub{position:absolute;right:14px;bottom:110px;width:68px;height:68px;border-radius:50%;background:var(--l1);color:var(--on);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);border:3px solid #fff;touch-action:none;z-index:3;animation:pl 2.4s infinite}
+#bub b{position:absolute;bottom:-20px;font-size:11px;color:var(--ink);background:var(--card);border-radius:10px;padding:0 6px}
+#opn{position:absolute;left:12px;right:12px;bottom:12px;max-height:74%;overflow-y:auto;background:var(--bg);border:2px solid var(--bd);border-radius:28px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none;z-index:4}#opn.on{display:block}
+.oh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.oh>div{flex:1;min-width:0}.oh b{color:var(--head);font-size:1.1em}.oh .note{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oa{display:grid;grid-template-columns:1fr 1fr;gap:8px}.oa .btn{min-height:68px;flex-direction:column;gap:2px;font-size:.78em;border-radius:22px;padding:6px;text-align:center;line-height:1.2}
+#oout{margin-top:10px}.clr{font-size:var(--cs,26px);line-height:1.5;font-weight:500;color:var(--ink);background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:14px}.clr p{margin:0 0 .6em}.clr p:last-child{margin:0}
+mark{background:var(--yel);color:var(--yi);border-radius:6px;padding:0 2px}.lk{background:var(--ambbg);color:var(--amb);border-radius:8px;padding:0 6px;font-weight:700}
+@media (prefers-reduced-motion:reduce){#bub{animation:none}}
+.qp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.qp .btn{flex-direction:column;min-height:96px;border-radius:24px;font-size:.84em;text-align:center;line-height:1.2;gap:6px;padding:10px 8px}
+.qi{width:44px;height:44px;border-radius:50%;background:var(--l1);color:var(--on);display:grid;place-items:center}
+.bub ol{margin:6px 0 8px;padding-left:22px}.bub li{margin-bottom:6px}.bub .nt{margin:0 0 8px;font-size:.85em;color:var(--mut)}
+
+:root{--s2:12px;--s3:16px;--s4:24px}
+h1.g{margin:12px 0 16px}hr{margin:0 -22px 20px}
+h2{margin:0 0 var(--s2);line-height:1.25}h2.lead{margin:var(--s4) 0 var(--s2)}
+.card{padding:20px;margin:0 0 var(--s3)}.card>:last-child{margin-bottom:0}
+.card h2+.note{margin:-4px 0 var(--s3);line-height:1.4}
+.sec+.sec{margin-top:var(--s4);padding-top:var(--s4);border-top:1.5px solid var(--bd)}
+.sec h3{margin:0 0 var(--s2);font-size:1em;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec h3 small{font-size:.82em;font-weight:500;color:var(--teal)}
+.tm{min-height:2.4em;align-items:flex-start}.tm.nx{font-size:.82em;align-items:flex-start;text-align:left;line-height:1.25}
+.rem{padding:12px 0;align-items:flex-start}.rt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.rt b{color:var(--head)}.rt .note{margin:0}
+.rem.done .rt>span{opacity:.6;text-decoration:line-through}
+.who{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}.who h2{margin:0}.who .note{margin:0}.who .av{flex:none}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-bottom:var(--s3)}.fld label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--head);font-size:.9em}.fld input{font-weight:400}
+.sres{margin:var(--s3) 0 0;font-weight:700;color:var(--head)}.sres:empty{display:none}
+.card h3.hh{margin:var(--s4) 0 var(--s2)}
+.hr{display:flex;align-items:center;gap:var(--s2);margin-bottom:8px}.hr b{width:3em;text-align:right;font-weight:500;color:var(--mut)}.trk{flex:1;height:16px;border-radius:8px;background:var(--gray)}.trk .bar{display:block}
+.tile{align-items:flex-start}
+
+:root{--hb1:#2f5d50;--hb2:#1e7a72}
+:root[data-theme="dark"]{--hb1:#1b4a3c;--hb2:#176a62}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hb1:#1b4a3c;--hb2:#176a62}}
+#top{background:var(--hb1);padding:16px 22px;min-height:72px;border-radius:0 0 28px 28px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#top h1{color:#fff}
+#top .icb{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}
+#view{padding-top:20px}h1.g{margin-top:0}
+p,.note,.bub,.hint,li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+#onb>div:first-child .note,#sc [style*="center"] .note{text-align:center}
+.oh .note,.tm,.bub.me{text-align:left}
+
+:root{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+.fld{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fld label{min-width:0}
+.fld input{min-width:0;max-width:100%;padding:12px;font-size:.95em;display:block}
+
+/* tighter spacing + no justified gaps */
+:root{--s2:10px;--s3:12px;--s4:16px}
+p,.note,.bub,.hint,li{text-align:left;hyphens:none;-webkit-hyphens:none}
+#top{padding:10px 22px;min-height:60px}
+#view{padding:12px 22px 20px}
+h1.g{font-size:1.7em;margin:0 0 10px}
+hr{margin:0 -22px 12px}
+h2{margin:0 0 8px}h2.lead{margin:var(--s4) 0 var(--s2)}
+p{margin:0 0 8px}
+.card{padding:16px;margin:0 0 12px}
+.card h2+.note{margin:-2px 0 10px}
+.sec+.sec{margin-top:var(--s4);padding-top:var(--s4)}
+.tm{min-height:0}
+.grid{gap:10px;margin-bottom:10px}
+.tile{min-height:112px;padding:14px;gap:4px}
+.tile .ib{margin-bottom:2px}
+.rem{padding:8px 0}
+.row{margin:8px 0;gap:8px}
+.fld{margin-bottom:10px}
+.card h3.hh{margin:var(--s4) 0 8px}
+.bub{margin:6px 0;padding:10px 14px}
+#dock{margin:4px -22px -20px;bottom:-20px}
+nav button{min-height:56px}
+#sc{padding:18px}
+.oh{margin-bottom:8px}
+.ghead{padding:14px 0 6px}
+.ghead h1.g{font-size:1.9em;line-height:1.2;margin:0 0 14px}
+.ghead .btn{width:100%;margin-bottom:8px}
+:root{--bg:#f4f8f3;--card:#fdfefb;--ink:#1f3140;--head:#1f4a63;--teal:#2a7fa8;--mut:#5d7080;--bd:#e0e9e8;--l1:#a8d3ff;--l2:#b7ecb0;--yel:#fbe9a0;--yi:#4a3d0a;--gray:#dde6ea;--on:#17324a;--tb:#ebf3ff;--tg:#d9f0c9;--ty:#fddde7;--tp:#f0eafd;--sh:0 6px 18px rgba(40,90,130,.12)}
+:root[data-theme="dark"]{--bg:#0e1a22;--card:#172730;--ink:#eaf2f4;--head:#bfe3ff;--teal:#8fd3ee;--mut:#9fb3bf;--bd:#243842;--gray:#2c3f49;--tb:#1d3a52;--tg:#1d3d2c;--ty:#4a2b3b;--tp:#2f2a4d;--on:#17324a;--sh:0 6px 18px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a22;--card:#172730;--ink:#eaf2f4;--head:#bfe3ff;--teal:#8fd3ee;--mut:#9fb3bf;--bd:#243842;--gray:#2c3f49;--tb:#1d3a52;--tg:#1d3d2c;--ty:#4a2b3b;--tp:#2f2a4d;--on:#17324a;--sh:0 6px 18px rgba(0,0,0,.35)}}
+:root[data-theme="dark"].hc{--ink:#fff;--mut:#eee;--bd:#fff;--head:#d6ffe6}
+body{font-family:Nunito,"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e3ecf6}
+.proto{background:#dbe9f8;color:#2b4a63}
+hr{display:none}
+#top{background:none;box-shadow:none;border-radius:0;min-height:56px;padding:10px 22px 0}
+#top h1{color:var(--head);font-size:1.4em;font-weight:800}
+#top .icb{background:var(--card);border:0;color:var(--head);box-shadow:var(--sh)}
+#view{padding-top:6px}
+h1.g{color:var(--head);font-weight:800}
+.card{border:0;border-radius:28px;box-shadow:var(--sh)}
+#t-home .card,#t-care .card:nth-child(1){background:var(--tb)}
+#t-care .card:nth-child(2){background:var(--tg)}
+#t-care .card:nth-child(3){background:var(--tp)}
+.gm{display:flex;align-items:center;gap:12px;margin-bottom:12px}.gm h3{margin:0;font-size:1.1em}
+#mcount,#rcount2{font-size:.85em;color:var(--teal);font-weight:600}
+.ring{--p:0;width:58px;height:58px;flex:none;border-radius:50%;background:conic-gradient(#4f9ff0 calc(var(--p)*1%),var(--gray) 0);display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--tb)}
+.ring b{position:relative;font-size:.78em;color:var(--head)}
+.rem{background:var(--card);border:0;border-radius:22px;padding:10px 12px;margin-bottom:8px;align-items:center}.rem:last-child{margin:0}
+.grid{gap:12px}
+.tile{position:relative;border:0;border-radius:30px;min-height:140px;padding:14px;box-shadow:var(--sh)}
+.grid .tile:nth-child(1){background:var(--tb)}.grid .tile:nth-child(2){background:var(--ty)}.grid .tile:nth-child(3){background:var(--tg)}.grid .tile:nth-child(4){background:var(--tp)}
+.tile .ib{background:var(--card);color:var(--head);box-shadow:0 2px 8px rgba(40,90,130,.12)}
+.tile:not(.sg) span{max-width:calc(100% - 40px)}
+.tile:after{content:"";position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317324a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/18px no-repeat}
+.tile.sg{background:var(--l1);color:#17324a;min-height:0;padding:16px 60px 16px 16px}
+.tile.sg:after{bottom:auto;top:50%;transform:translateY(-50%)}
+.tile.sg span{color:#17324a;opacity:.85;max-width:none}
+#dock{border-top:0;padding:6px 14px}
+.yel{background:var(--ty);color:var(--on);box-shadow:var(--sh)}.mic{box-shadow:var(--sh)}
+nav{margin:0 14px calc(12px + env(safe-area-inset-bottom,0px));padding:6px;border:0;border-radius:34px;box-shadow:var(--sh);background:var(--card)}
+nav button{border-radius:28px}
+.ghead{padding:8px 0 4px}
+.day{position:relative;margin:6px 0 14px}
+.cap{position:absolute;left:0;top:0;width:66px;border-radius:33px;background:var(--card);border:2px solid var(--bd);overflow:hidden}
+.cap .fill{position:absolute;left:0;right:0;top:0;background:var(--l1);transition:height .3s}
+.cap:after{content:"";position:absolute;left:11px;top:50px;bottom:50px;width:6px;border-radius:3px;background:rgba(255,255,255,.6)}
+.cap .si{position:absolute;left:0;right:0;display:grid;place-items:center;color:var(--head);z-index:1}
+.dose{position:absolute;left:42px;right:0;display:flex;align-items:center;gap:10px;transform:translateY(-50%);text-align:left;z-index:2}
+.dm{width:50px;height:50px;flex:none;border-radius:50%;background:var(--card);border:2.5px solid var(--teal);color:var(--teal);display:grid;place-items:center;box-shadow:var(--sh)}
+.dm.on{background:var(--l1);border-color:var(--card);color:var(--on)}
+.dl{flex:1;min-width:0;background:var(--card);border-radius:20px;padding:8px 12px;box-shadow:var(--sh)}
+.dl b{display:block;color:var(--head);line-height:1.2}.dl span{display:block;line-height:1.2}.dl small{display:block;font-size:.75em;color:var(--mut);margin-top:2px}
+.demo{position:relative;height:196px;border-radius:24px;background:var(--tb);overflow:hidden;margin:6px 0 10px}
+.demo .bx{position:absolute;left:50%;top:14px;transform:translateX(-50%)}
+.vf{position:absolute;left:50%;top:6px;width:150px;height:140px;margin-left:-75px;animation:vf 7s infinite}
+.vf i{position:absolute;width:26px;height:26px;border:4px solid var(--teal)}
+.vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:12px}.vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:12px}.vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:12px}.vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:12px}
+.scan{position:absolute;left:8px;right:8px;height:3px;border-radius:2px;background:var(--teal);animation:scan 7s infinite}
+.shut2{position:absolute;right:16px;top:50px;width:46px;height:46px;border-radius:50%;background:#fff;border:5px solid var(--l1);box-shadow:0 0 0 4px rgba(255,255,255,.5);animation:sh 7s infinite}
+.flash2{position:absolute;inset:0;background:#fff;opacity:0;animation:fl 7s infinite;pointer-events:none}
+.say{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:18px;background:var(--card);color:var(--head);box-shadow:var(--sh);animation:say 7s infinite;opacity:0}
+.say span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--l1);color:var(--on);flex:none}
+@keyframes vf{0%{opacity:0;transform:scale(1.35)}10%{opacity:1;transform:scale(1)}85%{opacity:1}95%,100%{opacity:0}}
+@keyframes scan{0%,10%{top:8%;opacity:0}13%{opacity:.8}28%{top:90%;opacity:.8}30%,100%{top:90%;opacity:0}}
+@keyframes sh{0%,30%{transform:scale(1)}33%{transform:scale(.82)}38%,100%{transform:scale(1)}}
+@keyframes fl{0%,33%{opacity:0}36%{opacity:.9}46%,100%{opacity:0}}
+@keyframes say{0%,52%{opacity:0;transform:translateY(14px) scale(.92)}58%{opacity:1;transform:none}90%{opacity:1}97%,100%{opacity:0;transform:none}}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps span{flex:1;text-align:center;padding:8px 4px;border-radius:16px;font-weight:700;font-size:.85em;background:var(--card);color:var(--head);border:1.5px solid var(--bd)}
+.steps .s1{animation:s1 7s infinite}.steps .s2{animation:s2 7s infinite}.steps .s3{animation:s3 7s infinite}
+@keyframes s1{0%,29%{background:#4f9ff0;color:#fff}31%,100%{background:var(--card);color:var(--head)}}
+@keyframes s2{0%,29%{background:var(--card);color:var(--head)}31%,53%{background:#4f9ff0;color:#fff}55%,100%{background:var(--card);color:var(--head)}}
+@keyframes s3{0%,54%{background:var(--card);color:var(--head)}57%,94%{background:#4f9ff0;color:#fff}97%,100%{background:var(--card);color:var(--head)}}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kd{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:14px;border-radius:26px;font-weight:800;color:var(--head);text-align:left;line-height:1.2}
+.k1{background:var(--tb)}.k2{background:var(--ty)}.k3{background:var(--tg)}.k4{background:var(--tp)}
+@media (prefers-reduced-motion:reduce){.vf,.scan,.shut2,.flash2,.say,.steps span{animation:none}.vf,.say{opacity:1}.scan{opacity:0}}
+.swr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-weight:700;color:var(--head)}
+.sw{width:58px;height:34px;border-radius:17px;background:var(--gray);position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:var(--l1)}.sw.on:after{left:28px}
+#t-safe>.card:nth-child(1){background:var(--tg)}#t-safe>.card:nth-child(2){background:var(--tp)}
+.sx{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:10px 12px;margin-bottom:8px}
+.sd{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center}
+.st{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.st b{color:var(--head)}
+.st em{font-style:normal;font-size:.7em;background:var(--l1);color:var(--on);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.st span{font-size:.85em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}.st small{font-size:.78em;font-weight:700;color:var(--head)}
+.listen{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:10px 12px}
+nav button{position:relative}nav button.bd:after{content:"";position:absolute;top:8px;right:calc(50% - 22px);width:12px;height:12px;border-radius:50%;background:#e5483d;border:2px solid var(--card)}
+.sr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border-radius:22px;padding:12px 14px;margin-bottom:8px}.sr:last-child{margin-bottom:0}
+button.sr:after{content:"";width:22px;height:22px;flex:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4a63' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.sr .ring{--p:0}.ring.sm{width:48px;height:48px}.ring.sm:before{inset:6px}.sr .ring:before{background:var(--card)}.ring.sm b{font-size:.7em}
+.sr .ic{width:48px;height:48px;flex:none;border-radius:50%;background:var(--tb);color:var(--head);display:grid;place-items:center}
+.st2{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.st2 b{color:var(--head);font-size:1.05em}.st2 span{font-size:.88em;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#t-home .card h2{margin-bottom:10px}
+.btn.sel{background:var(--l1);border-color:transparent;color:var(--on)}
+.hero{position:relative;margin:-28px -22px 0;border-radius:0 0 44px 44px;overflow:hidden;background:var(--l1);line-height:0}
+.hero svg{width:100%;height:auto;display:block}
+.hero .tw,.hero .hrt{transform-box:fill-box;transform-origin:center}
+.hero .tw{animation:tw 2.8s ease-in-out infinite}.hero .t2{animation-delay:.9s}.hero .t3{animation-delay:1.7s}
+.hero .hrt{animation:hf 3.6s ease-in-out infinite}.hero .h2{animation-delay:1.2s}.hero .h3{animation-delay:2.3s}
+.hero .bow{transform-box:view-box;transform-origin:128px 158px;animation:bw 3.6s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.55);opacity:.5}}
+@keyframes hf{0%{transform:translateY(8px);opacity:0}35%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
+@keyframes bw{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+.hb{position:absolute;background:#fff;color:#1f4a63;font-weight:800;line-height:1.2;border-radius:16px;padding:7px 12px;box-shadow:0 4px 10px rgba(31,74,99,.16);text-align:left}
+.hb::after{content:"";position:absolute;bottom:-6px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.hb.a{left:20%;top:24%;font-size:.8em}.hb.a::after{right:14px}
+.hb.b{right:3%;top:2%;max-width:132px;font-size:.7em;font-weight:700}.hb.b::after{left:9px;bottom:-5px}
+.wm{display:inline-flex;align-items:center;gap:10px;background:var(--card);padding:6px 24px 6px 12px;border-radius:32px;box-shadow:0 8px 20px rgba(31,74,99,.16);margin-top:-32px;position:relative}
+.wm .lg{width:46px;height:46px;display:block;flex:none}.wm .lg svg{display:block;overflow:visible}.wm h1 .oo{color:#f0788a}
+.lb1,.lb2{animation:lbf 3.2s ease-in-out infinite}.lb2{animation-delay:-1.6s}@keyframes lbf{50%{transform:translateY(-1.6px)}}@media (prefers-reduced-motion:reduce){.lb1,.lb2{animation:none}}
+.wm h1.g{margin:0;font-size:1.55em}
+.oprow{display:flex;gap:8px;margin:8px 0 14px}.oprow:last-child{margin-bottom:0}
+.oprow .btn{flex:1 1 0;min-width:0;min-height:50px;padding:6px 8px;font-size:.86em;line-height:1.15;text-align:center}
+@media (prefers-reduced-motion:reduce){.hero .tw,.hero .hrt,.hero .bow{animation:none}}
+.hr .hd{width:4.2em;flex:none;display:flex;flex-direction:column;line-height:1.2}.hr .hd span{font-weight:700;color:var(--head);font-size:.74em}.hr .hd small{color:var(--mut);font-size:.68em}
+.hr .hd .chip{align-self:flex-start;background:var(--l1);color:var(--on);border-radius:10px;padding:0 6px;font-weight:800;font-size:.64em;white-space:nowrap}
+.hr b{width:2.6em;font-size:.9em}.hr.now .bar{background:var(--teal)}.hr.now b{color:var(--head);font-weight:800}
+.sdemo{position:relative;height:214px;border-radius:24px;background:var(--tb);overflow:hidden;margin:0 0 14px}
+.sdi{position:absolute;left:50%;top:0;width:300px;height:214px;margin-left:-150px}.sdi>svg:first-child{position:absolute;left:0;top:0}
+.sph{position:absolute;left:170px;top:14px;width:100px;height:184px;background:#24384a;border-radius:18px;padding:5px;box-sizing:border-box;box-shadow:0 6px 14px rgba(36,56,74,.25)}
+.sps{position:relative;width:100%;height:100%;border-radius:13px;overflow:hidden;background:#eef3f0}
+.sfh{position:absolute;left:0;right:0;top:0;height:18px;background:#1c5fd6;z-index:2;display:flex;align-items:center;padding:0 6px}.sfh i{display:block;width:24px;height:6px;border-radius:3px;background:#fff}.sfh u{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.75}
+.sfeed{padding-top:22px;animation:sdf 9s ease-in-out infinite}
+.spost{height:96px;margin:0 4px 6px;background:#fff;border-radius:9px;padding:5px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px}
+.stp{display:flex;align-items:center;gap:4px;height:14px;flex:none}.sav{width:13px;height:13px;border-radius:50%;flex:none}.sln{display:flex;flex-direction:column;gap:2px}.sln b,.sft b{display:block;height:3px;border-radius:2px;background:#d3dbe2}.sln b:first-child{width:34px;background:#aebbc6}.sln b:last-child{width:22px}
+.spic{flex:1;border-radius:6px;overflow:hidden;min-height:0}.sft{display:flex;align-items:center;gap:4px;height:10px;flex:none}.sft b{width:30px}
+.scm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1}.amt{font-weight:800;font-size:13px;color:#d6322e}.clk{font-size:7px;font-weight:800;color:#fff;background:#1c5fd6;border-radius:8px;padding:3px 7px}
+.shand{position:absolute;left:160px;top:128px}.sthumb{position:absolute;left:181px;top:140px;width:13px;height:24px;border-radius:7px;background:#f0c19a;opacity:0;animation:sdt 9s ease-in-out infinite}
+.shr{position:absolute;opacity:0;animation:sdhr 4.5s ease-out infinite}.shr.h2{animation-delay:2s}
+.sbub{position:absolute;left:250px;top:4px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(31,74,99,.25);transform:scale(0);animation:sdb 9s ease-out infinite}
+.sdh{transform-box:view-box;transform-origin:78px 108px;animation:sdn 9s ease-in-out infinite}
+.spost.sc{animation:sdsc 9s infinite}
+.sdemo .say{animation:sdsay 9s ease-out infinite;font-size:.74em;padding:7px 12px;gap:10px;left:8px;right:8px;bottom:8px;line-height:1.25}.sdemo .say span{width:30px;height:30px}
+@keyframes sdf{0%{transform:none;opacity:0}2%{opacity:1}9%{transform:none}21%,37%{transform:translateY(-100px)}49%,94%{transform:translateY(-202px);opacity:1}97%{opacity:0;transform:translateY(-202px)}100%{opacity:0;transform:none}}
+@keyframes sdt{0%,7%{opacity:0;transform:translateY(12px)}9%{opacity:1;transform:none}21%{opacity:1;transform:translateY(-44px)}23%,35%{opacity:0;transform:translateY(-44px)}36%{opacity:0;transform:translateY(12px)}37%{opacity:1;transform:none}49%{opacity:1;transform:translateY(-44px)}51%,100%{opacity:0;transform:translateY(-44px)}}
+@keyframes sdn{0%,100%{transform:rotate(5deg)}15%{transform:rotate(9deg)}25%{transform:rotate(5deg)}42%{transform:rotate(9deg)}52%{transform:rotate(5deg)}58%,90%{transform:rotate(0)}96%{transform:rotate(5deg)}}
+@keyframes sdsc{0%,52%{box-shadow:0 0 0 0 rgba(229,72,77,0)}56%{box-shadow:0 0 0 3px #e5484d}66%{box-shadow:0 0 0 3px rgba(229,72,77,.35)}76%{box-shadow:0 0 0 3px #e5484d}86%,92%{box-shadow:0 0 0 3px rgba(229,72,77,.6)}97%,100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+@keyframes sdb{0%,52%{transform:scale(0)}56%{transform:scale(1.25)}59%,92%{transform:scale(1)}96%,100%{transform:scale(0)}}
+@keyframes sdsay{0%,56%{opacity:0;transform:translateY(14px)}60%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(14px)}}
+@keyframes sdhr{0%{opacity:0;transform:translateY(8px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-28px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.sdemo *{animation:none!important}.sfeed{transform:translateY(-202px)}.sdemo .say{opacity:1}.sbub{transform:none}.sdh{transform:none}.spost.sc{box-shadow:0 0 0 3px #e5484d}}
+</style></head><body>
+<div id="phone">
+<div class="proto">Prototype · sample content · simulated AI</div>
+<div id="top"><h1 id="ttl">APPo</h1><button class="icb" onclick="A11y()" aria-label="Settings at pag-aayos ng app"><i data-i="elder" data-s="30"></i></button></div>
+<div id="view">
+
+<div class="tab on" id="t-home">
+<div class="ghead"><h1 class="g" id="hello"></h1><button class="btn sm" onclick="addRem()"><i data-i="plus" data-s="22"></i>Magdagdag ng paalala</button></div><hr>
+<div class="card"><h2>Daily Health Summary</h2>
+<button class="sr" onclick="tab('care')"><div class="ring sm" id="rg1"><b id="rt1"></b></div><span class="st2"><b>Gamot</b><span id="rs1"></span></span></button>
+<button class="sr" onclick="tab('care')"><div class="ring sm" id="rg2"><b id="rt2"></b></div><span class="st2"><b>Mga Paalala</b><span id="rs2"></span></span></button>
+<div class="sr"><span class="ic"><i data-i="phone" data-s="26"></i></span><span class="st2"><b>Screentime</b><span>3.5 oras ngayong araw</span></span></div></div>
+<h2 class="lead">Ano ang kailangan ninyo?</h2>
+<div class="grid">
+<button class="tile" onclick="tab('care')"><div class="ib"><i data-i="heart" data-s="26"></i></div><b>Alaga sa Katawan</b><span>Mga paalala</span></button>
+<button class="tile" onclick="tab('what')"><div class="ib"><i data-i="cam" data-s="26"></i></div><b>Ano ’To?</b><span>Ituro at alamin</span></button>
+<button class="tile" onclick="tab('safe')"><div class="ib"><i data-i="shield" data-s="26"></i></div><b>Safe Ba ’To?</b><span>Scam ba o hindi?</span></button>
+<button class="tile" onclick="tab('care');setTimeout(()=>$('bed').scrollIntoView(),50)"><div class="ib"><i data-i="moon" data-s="26"></i></div><b>Tulog</b><span>Pahinga</span></button>
+<button class="tile sg" onclick="tab('social')"><i data-i="chat" data-s="36"></i><div><b>APPo Social Guide</b><br><span>Tulong sa Facebook at online</span></div></button></div>
+
+</div>
+
+<div class="tab" id="t-care">
+<div class="card"><h2>Gamot</h2><p class="note">I-tap kapag nakita na ang paalala. Iskedyul ng doktor lang ang ilagay.</p><div id="meds"></div><button class="btn sm" style="width:100%;margin-top:8px" onclick="addMed()"><i data-i="plus" data-s="22"></i>Magdagdag ng gamot</button></div>
+<div class="card"><div class="who"><div class="av"><i data-i="list" data-s="22"></i></div><div><h2>Mga Paalala</h2><div class="note" id="rcount"></div></div></div><p class="note">Kay Jun-Jun at sa inyo. I-tap ang bilog kapag tapos na.</p><div id="rems"></div><button class="btn sm" style="width:100%;margin-top:8px" onclick="addRem()"><i data-i="plus" data-s="22"></i>Magdagdag ng paalala</button></div>
+<div class="card"><h2>Tulog</h2><p class="note">Tantiya lang, galing sa oras na inilagay ninyo.</p>
+<div class="fld"><label>Matulog<input type="time" id="bed" value="21:30"></label><label>Gumising<input type="time" id="wake" value="05:30"></label></div>
+<button class="btn p" style="width:100%" onclick="sleep(1)">I-save</button><p class="sres" id="sres"></p><h3 class="hh">Mga nakaraang gabi</h3><div id="hist"></div></div></div>
+
+<div class="tab" id="t-what">
+<div class="card"><h2>Ituro ang camera</h2>
+<div class="demo" role="img" aria-label="Halimbawa: itinuturo ang camera sa kahon ng gamot, kinukunan, at binabasa ni APPo"><div class="bx"><svg width="96" height="114" viewBox="0 0 220 260" aria-hidden="true"><rect x="20" y="20" width="180" height="220" rx="14" fill="#f4f1e4"/><rect x="20" y="20" width="180" height="52" rx="14" fill="#2f5d50"/><text x="110" y="54" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">PARACETAMOL</text><text x="110" y="104" text-anchor="middle" font-size="24" font-weight="700" fill="#2f5d50">500 mg</text><rect x="40" y="124" width="140" height="8" rx="4" fill="#c9c6b3"/><rect x="40" y="144" width="120" height="8" rx="4" fill="#c9c6b3"/><rect x="40" y="164" width="130" height="8" rx="4" fill="#c9c6b3"/><rect x="40" y="196" width="60" height="24" rx="12" fill="#b4eb9b"/></svg></div><div class="vf"><i></i><i></i><i></i><i></i><u class="scan"></u></div><div class="shut2"></div><div class="flash2"></div><div class="say"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg></span><b>Paracetamol, 500 mg</b></div></div>
+<div class="steps"><span class="s1">1 Ituro</span><span class="s2">2 Kunan</span><span class="s3">3 Basahin</span></div>
+<p class="note">Babasahin ko po para sa inyo. (Sample na gamot)</p>
+<button class="btn p" style="width:100%;min-height:60px" onclick="openCam()"><i data-i="cam"></i> Buksan ang camera</button>
+<button class="btn sm" style="width:100%;margin-top:8px" onclick="snap(1)">Subukan: malabong litrato</button></div>
+<div class="card"><h2>Ano ang puwedeng ituro?</h2><div class="kinds">
+<button class="kd k1" onclick="openCam();setMode(0)"><i data-i="pill" data-s="28"></i>Gamot</button>
+<button class="kd k2" onclick="openCam();setMode(1)"><i data-i="list" data-s="28"></i>Pagkain</button>
+<button class="kd k3" onclick="openCam();setMode(2)"><i data-i="zoom" data-s="28"></i>Maliit na text</button>
+<button class="kd k4" onclick="openCam();setMode(3)"><i data-i="bulb" data-s="28"></i>Bagay</button></div></div>
+<div id="wres"></div></div>
+
+<div class="tab" id="t-safe">
+<div class="card"><h2>Bagong SMS</h2><div class="swr"><span>Awtomatikong suriin</span><button class="sw on" id="aut" role="switch" aria-checked="true" aria-label="Awtomatikong suriin ang SMS" onclick="togAuto()"></button></div><div id="inbox"></div><button class="btn sm" style="width:100%;margin-top:8px" onclick="newSms()">Subukan: may bagong SMS</button><p class="note" style="margin:8px 0 0">Totoong app: Android lang, kailangan ng permiso sa SMS.</p></div>
+<div class="card"><h2>Ikuwento ang nangyari</h2><p class="note">Sabihin kung ano ang nangyari. Sasabihin ko kung scam.</p><button class="btn p" style="width:100%;min-height:60px" onclick="tell()"><i data-i="mic" data-s="26"></i> Magsalita</button><div id="story" style="margin-top:10px"></div></div>
+<div id="sres2"></div></div>
+
+<div class="tab" id="t-social">
+<div class="card"><div class="sdemo" role="img" aria-label="Halimbawa: si Lola ay nag-i-scroll sa Facebook, at nakikita ni APPo ang scam"><div class="sdi">
+<svg width="176" height="214" viewBox="0 0 176 214" aria-hidden="true"><rect x="4" y="58" width="128" height="190" rx="44" fill="#d9c9f3"/><path d="M36 216 L40 144 Q42 124 62 124 L94 124 Q114 124 116 144 L120 216Z" fill="#ffd84d"/><g fill="#fff2a8"><circle cx="52" cy="170" r="3.4"/><circle cx="96" cy="164" r="3.4"/><circle cx="74" cy="194" r="3.4"/></g><path d="M42 136 Q78 158 114 136 L117 150 Q78 174 39 150Z" fill="#ff9aa2"/><rect x="70" y="108" width="16" height="22" rx="6" fill="#f0c19a"/>
+<g class="sdh"><circle cx="78" cy="88" r="26" fill="#f0c19a"/><path d="M52 86 A26 26 0 0 1 104 86 Q92 69 78 69 Q64 69 52 86Z" fill="#e4e8ee"/><circle cx="78" cy="58" r="12" fill="#e4e8ee" stroke="#cdd4de" stroke-width="2"/><g fill="#fff" fill-opacity=".55" stroke="#5a4030" stroke-width="1.8"><circle cx="67" cy="92" r="8"/><circle cx="89" cy="92" r="8"/></g><line x1="75" y1="91" x2="81" y2="91" stroke="#5a4030" stroke-width="1.8"/><circle cx="70" cy="94" r="2.4" fill="#3b2a20"/><circle cx="92" cy="94" r="2.4" fill="#3b2a20"/><circle cx="55" cy="101" r="4" fill="#f4968f" opacity=".65"/><circle cx="101" cy="101" r="4" fill="#f4968f" opacity=".65"/><path d="M70 106 q8 6 16 0" fill="none" stroke="#5a4030" stroke-width="2.2" stroke-linecap="round"/></g>
+<line x1="108" y1="142" x2="148" y2="152" stroke="#ffd84d" stroke-width="22" stroke-linecap="round"/><line x1="146" y1="152" x2="166" y2="152" stroke="#f0c19a" stroke-width="14" stroke-linecap="round"/></svg>
+<div class="sph"><div class="sps"><div class="sfh"><i></i><u></u></div><div class="sfeed">
+<div class="spost"><div class="stp"><span class="sav" style="background:#ff9aa2"></span><span class="sln"><b></b><b></b></span></div><div class="spic" style="background:#d7efe0"><svg viewBox="0 0 80 50" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="66" cy="12" r="7" fill="#ffd84d"/><rect x="12" y="34" width="16" height="20" rx="8" fill="#2a7fa8"/><rect x="32" y="30" width="16" height="24" rx="8" fill="#ff9aa2"/><rect x="52" y="34" width="16" height="20" rx="8" fill="#ffd84d"/><circle cx="20" cy="27" r="8" fill="#e9b48a"/><circle cx="40" cy="22" r="9" fill="#f0c19a"/><circle cx="60" cy="27" r="8" fill="#e9b48a"/><circle cx="40" cy="17" r="9" fill="#e4e8ee" opacity=".0"/></svg></div><div class="sft"><svg width="10" height="10" viewBox="-8 -9 16 16" aria-hidden="true"><path d="M0 5 C-8 -2 -5 -8 0 -4 C5 -8 8 -2 0 5Z" fill="#ff6b7a"/></svg><b></b></div></div>
+<div class="spost"><div class="stp"><span class="sav" style="background:#ffd84d"></span><span class="sln"><b></b><b></b></span></div><div class="spic" style="background:#fddde7"><svg viewBox="0 0 80 50" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M20 26 H60 Q58 44 40 44 Q22 44 20 26Z" fill="#8a5a3c"/><ellipse cx="40" cy="26" rx="20" ry="4" fill="#b98b57"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M32 20 q-3 -5 0 -9"/><path d="M42 20 q-3 -5 0 -9"/><path d="M52 20 q-3 -5 0 -9"/></g></svg></div><div class="sft"><svg width="10" height="10" viewBox="-8 -9 16 16" aria-hidden="true"><path d="M0 5 C-8 -2 -5 -8 0 -4 C5 -8 8 -2 0 5Z" fill="#ff6b7a"/></svg><b></b></div></div>
+<div class="spost sc"><div class="stp"><span class="sav" style="background:#9aa7b2"></span><span class="sln"><b></b><b></b></span></div><div class="spic scm" style="background:#ffe1df"><span class="amt">₱10,000!</span><span class="clk">Mag-click dito</span></div><div class="sft"><svg width="10" height="10" viewBox="-8 -9 16 16" aria-hidden="true"><path d="M0 5 C-8 -2 -5 -8 0 -4 C5 -8 8 -2 0 5Z" fill="#c4ccd3"/></svg><b></b></div></div>
+<div class="spost"><div class="stp"><span class="sav" style="background:#8fd68a"></span><span class="sln"><b></b><b></b></span></div><div class="spic" style="background:#dbeafe"><svg viewBox="0 0 80 50" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="10" y="12" width="60" height="6" rx="3" fill="#9cc2f0"/><rect x="10" y="24" width="48" height="6" rx="3" fill="#b8d3f5"/><rect x="10" y="36" width="54" height="6" rx="3" fill="#b8d3f5"/></svg></div><div class="sft"><svg width="10" height="10" viewBox="-8 -9 16 16" aria-hidden="true"><path d="M0 5 C-8 -2 -5 -8 0 -4 C5 -8 8 -2 0 5Z" fill="#c4ccd3"/></svg><b></b></div></div>
+</div></div></div>
+<svg class="shand" width="24" height="46" viewBox="0 0 24 46" aria-hidden="true"><rect x="1" y="1" width="22" height="44" rx="11" fill="#f0c19a"/><g stroke="#dca880" stroke-width="1.4" stroke-linecap="round"><path d="M4 14 H13"/><path d="M4 24 H13"/><path d="M4 34 H13"/></g></svg>
+<span class="sthumb"></span>
+<svg class="shr" style="left:276px;top:104px" width="14" height="14" viewBox="-8 -9 16 16" aria-hidden="true"><path d="M0 5 C-8 -2 -5 -8 0 -4 C5 -8 8 -2 0 5Z" fill="#ff8a8a"/></svg><svg class="shr h2" style="left:262px;top:122px" width="10" height="10" viewBox="-8 -9 16 16" aria-hidden="true"><path d="M0 5 C-8 -2 -5 -8 0 -4 C5 -8 8 -2 0 5Z" fill="#ffb3b3"/></svg>
+<span class="sbub"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M29.5 4 H33.5 A11.5 11.5 0 0 1 45 15.5 A11.5 11.5 0 0 1 40 25 L43 35 L33.5 27 H29.5 A11.5 11.5 0 0 1 18 15.5 A11.5 11.5 0 0 1 29.5 4Z" fill="#ff9aa2"/><path d="M0 4 C-7 -2 -4 -8 0 -4 C4 -8 7 -2 0 4Z" transform="translate(38,16.5) scale(1.2)" fill="#fff"/><path d="M16 14 H21 A13 13 0 0 1 34 27 A13 13 0 0 1 21 40 H19 L5 46 L10 37 A13 13 0 0 1 3 27 A13 13 0 0 1 16 14Z" fill="#9ccdf7" stroke="#fff" stroke-width="2.5" paint-order="stroke"/><g fill="none" stroke="#17324a" stroke-width="2" stroke-linecap="round"><path d="M11 25 q3 3 6 0"/><path d="M20 25 q3 3 6 0"/><path d="M14.5 31 q4 4 8 0"/></g></svg></span></div>
+<div class="say sdsay"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg></span><b>Parang scam ito. Huwag munang pindutin.</b></div></div><h2>APPo sa Facebook</h2><p>Nasa sulok si APPo. I-tap siya para sa tulong.</p><button class="btn p" style="width:100%" onclick="ovOpen()"><i data-i="chat"></i> Subukan</button><p class="note" style="margin-top:8px">Totoong app: Android, kailangan ng permiso. iPhone, share sheet.</p></div>
+<div class="card"><h2>Kausapin si APPo</h2><p class="note">Pumili ng tanong o mag-type. (Sample na sagot)</p>
+<div id="chat"></div><div id="qp"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input class="in" id="q" placeholder="Magtanong…" aria-label="Magtanong" onkeydown="if(event.key==='Enter')ask(this.value)"><button class="icb p" onclick="ask(q.value)" aria-label="Ipadala"><i data-i="next"></i></button><button class="icb" onclick="voice()" aria-label="Mikropono"><i data-i="mic"></i></button></div></div>
+</div>
+
+</div>
+<div id="toast"></div>
+<nav id="nav"></nav>
+<div id="sheet" onclick="if(event.target==this)closeS()"><div id="sc"></div></div>
+
+<div id="cam"><div class="ctop"><button class="icb cb" onclick="closeCam()" aria-label="Isara ang camera"><i data-i="x"></i></button><b>Ano ’To?</b><button class="icb cb" onclick="flash()" aria-label="Flash"><i data-i="bolt"></i></button></div>
+<div id="vf"><video id="vid" autoplay playsinline muted></video>
+<div id="sim"><svg width="220" height="260" viewBox="0 0 220 260" role="img" aria-label="Sample na kahon ng gamot"><rect x="20" y="20" width="180" height="220" rx="14" fill="#f4f1e4"/><rect x="20" y="20" width="180" height="52" rx="14" fill="#2f5d50"/><text x="110" y="54" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="DM Sans,sans-serif">PARACETAMOL</text><text x="110" y="104" text-anchor="middle" font-size="24" font-weight="700" fill="#2f5d50" font-family="DM Sans,sans-serif">500 mg</text><rect x="40" y="124" width="140" height="8" rx="4" fill="#c9c6b3"/><rect x="40" y="144" width="120" height="8" rx="4" fill="#c9c6b3"/><rect x="40" y="164" width="130" height="8" rx="4" fill="#c9c6b3"/><rect x="40" y="196" width="60" height="24" rx="12" fill="#b4eb9b"/></svg></div>
+<div class="fr"><i></i><i></i><i></i><i></i></div><div id="vfmsg"></div><div id="fl"></div></div>
+<div class="modes" id="modes"></div>
+<div class="cbot"><button class="icb cb" onclick="gal()" aria-label="Pumili sa gallery"><i data-i="img"></i></button><button id="shut" onclick="shoot()" aria-label="Kunan ng litrato"></button><button class="icb cb" onclick="tipC()" aria-label="Pakinggan ang tulong"><i data-i="vol"></i></button></div>
+<div id="cnote">Bukas lang ang camera habang ginagamit. Walang sine-save.</div></div>
+<div id="ov"><div class="fbh"><b>Facebook (simulation)</b><button class="btn" onclick="ovClose()">Bumalik sa APPo</button></div>
+<div id="feed"></div>
+<button id="bub" aria-label="Buksan si APPo para sa tulong"><i data-i="chat" data-s="32"></i><b>APPo</b></button>
+<div id="opn" role="dialog" aria-label="APPo na tulong"><div class="oh"><div><b>APPo</b><span class="note" id="onow"></span></div><button class="icb" onclick="ovMin()" aria-label="I-minimize sa sulok"><i data-i="minus"></i></button></div>
+<div class="oa"><button class="btn p" onclick="ovRead()"><i data-i="vol" data-s="26"></i>Basahin ang post</button><button class="btn p" onclick="ovClear()"><i data-i="zoom" data-s="26"></i>Linawin ang text</button><button class="btn p" onclick="ovExp()"><i data-i="bulb" data-s="26"></i>Ipaliwanag</button><button class="btn" onclick="ovSafe()"><i data-i="shield" data-s="26"></i>Safe ba ito?</button></div>
+<div id="oout"></div></div></div>
+<div id="onb"><div style="text-align:center"><div class="hero"><svg viewBox="0 0 360 240" role="img" aria-label="Isang apo na nagmamano sa kaniyang lola sa harap ng bahay kubo" xmlns="http://www.w3.org/2000/svg">
+<circle cx="222" cy="118" r="90" fill="#fff" opacity=".2"/>
+<circle cx="222" cy="118" r="64" fill="#fff6c2" opacity=".5"/>
+<g fill="#fff" opacity=".65">
+<g transform="translate(126,16) scale(.6)"><circle cx="10" cy="14" r="6"/><circle cx="22" cy="10" r="10"/><circle cx="34" cy="14" r="6"/><rect x="10" y="14" width="24" height="6"/></g>
+<g transform="translate(304,84) scale(.8)"><circle cx="10" cy="14" r="6"/><circle cx="22" cy="10" r="10"/><circle cx="34" cy="14" r="6"/><rect x="10" y="14" width="24" height="6"/></g>
+<g transform="translate(-4,100) scale(.7)"><circle cx="10" cy="14" r="6"/><circle cx="22" cy="10" r="10"/><circle cx="34" cy="14" r="6"/><rect x="10" y="14" width="24" height="6"/></g></g>
+<g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"><path d="M168 44 q4 -4 8 0 q4 -4 8 0"/><path d="M190 30 q3 -3 6 0 q3 -3 6 0"/></g>
+<path d="M0 190 Q60 172 130 186 T260 182 T360 178 L360 240 L0 240Z" fill="#bfe6c6"/>
+<g><line x1="41" y1="178" x2="41" y2="184" stroke="#9b7653" stroke-width="2"/><line x1="59" y1="178" x2="59" y2="184" stroke="#9b7653" stroke-width="2"/><rect x="38" y="165" width="24" height="13" rx="1.5" fill="#f2d9a6"/><rect x="47" y="169" width="6" height="9" rx="1" fill="#b98b57"/><path d="M31 166 L50 147 L69 166Z" fill="#d9a35b"/></g>
+<g><path d="M84 186 Q88 170 82 154" fill="none" stroke="#9b7653" stroke-width="3" stroke-linecap="round"/><g transform="translate(82,154)" fill="#5fb783"><path id="lf" d="M0 0 Q10 -9 22 -3 Q10 -4 0 0Z" transform="rotate(-15)"/><path d="M0 0 Q10 -9 22 -3 Q10 -4 0 0Z" transform="rotate(30)"/><path d="M0 0 Q10 -9 22 -3 Q10 -4 0 0Z" transform="rotate(165)"/><path d="M0 0 Q10 -9 22 -3 Q10 -4 0 0Z" transform="rotate(215)"/></g></g>
+<g><path d="M338 188 Q334 174 340 162" fill="none" stroke="#9b7653" stroke-width="2.6" stroke-linecap="round"/><g transform="translate(340,162) scale(.8)" fill="#5fb783"><path d="M0 0 Q10 -9 22 -3 Q10 -4 0 0Z" transform="rotate(-20)"/><path d="M0 0 Q10 -9 22 -3 Q10 -4 0 0Z" transform="rotate(25)"/><path d="M0 0 Q10 -9 22 -3 Q10 -4 0 0Z" transform="rotate(160)"/><path d="M0 0 Q10 -9 22 -3 Q10 -4 0 0Z" transform="rotate(205)"/></g></g>
+<path d="M0 206 Q90 196 180 202 T360 198 L360 240 L0 240Z" fill="#a6dba6"/>
+<g class="tw"><path d="M22 118 q1 -5 6 -6 q-5 -1 -6 -6 q-1 5 -6 6 q5 1 6 6z" fill="#fff6c2"/></g>
+<g class="tw t2"><path d="M176 40 q1 -5 6 -6 q-5 -1 -6 -6 q-1 5 -6 6 q5 1 6 6z" fill="#fff"/></g>
+<g class="tw t3"><path d="M332 118 q1 -5 6 -6 q-5 -1 -6 -6 q-1 5 -6 6 q5 1 6 6z" fill="#fff"/></g>
+<g class="tw t2"><path d="M300 28 q1 -4 5 -5 q-4 -1 -5 -5 q-1 4 -5 5 q4 1 5 5z" fill="#fff6c2"/></g>
+<ellipse cx="132" cy="204" rx="30" ry="3.5" fill="#2f6b4a" opacity=".16"/><ellipse cx="258" cy="207" rx="38" ry="3.5" fill="#2f6b4a" opacity=".16"/>
+<!-- Apo: legs -->
+<rect x="119" y="150" width="11" height="47" rx="5" fill="#24506b"/><rect x="131" y="150" width="11" height="47" rx="5" fill="#1b3f56"/>
+<ellipse cx="126" cy="200" rx="10" ry="4.5" fill="#fff"/><ellipse cx="145" cy="200" rx="10" ry="4.5" fill="#fff"/>
+<!-- Apo: bowing upper body -->
+<g class="bow">
+<g transform="rotate(52 128 158)"><rect x="100" y="112" width="17" height="38" rx="7" fill="#ff9f5a"/><rect x="104" y="122" width="9" height="12" rx="3" fill="#e8843c"/><rect x="113" y="104" width="30" height="58" rx="14" fill="#2a7fa8"/></g>
+<path d="M167 131 Q188 141 206 123" fill="none" stroke="#2a7fa8" stroke-width="8" stroke-linecap="round"/>
+<circle cx="208" cy="120" r="5" fill="#e9b48a"/>
+<circle cx="188" cy="111" r="16" fill="#2b2a3d"/><circle cx="192" cy="116" r="12.5" fill="#e9b48a"/>
+<path d="M194 115 q3 3 6 0" fill="none" stroke="#4a3426" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="199" cy="121" r="2.8" fill="#f4968f" opacity=".7"/>
+</g>
+<!-- Lola -->
+<rect x="234" y="184" width="8" height="18" rx="3" fill="#f0c19a"/><rect x="258" y="184" width="8" height="18" rx="3" fill="#f0c19a"/>
+<ellipse cx="238" cy="203" rx="9" ry="4" fill="#7a5a44"/><ellipse cx="262" cy="203" rx="9" ry="4" fill="#7a5a44"/>
+<path d="M293 202 L293 160 Q293 151 285 153" fill="none" stroke="#8a5a3c" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M226 188 L230 132 Q231 120 247 120 L263 120 Q279 120 280 132 L284 188 Q255 195 226 188Z" fill="#ffd84d"/>
+<g fill="#fff2a8"><circle cx="241" cy="154" r="3.2"/><circle cx="262" cy="148" r="3.2"/><circle cx="252" cy="170" r="3.2"/><circle cx="271" cy="172" r="3.2"/><circle cx="238" cy="178" r="3.2"/></g>
+<path d="M231 127 Q255 146 279 127 L282 139 Q255 160 228 139Z" fill="#ff9aa2"/>
+<line x1="279" y1="133" x2="283" y2="156" stroke="#ffd84d" stroke-width="13" stroke-linecap="round"/><circle cx="284" cy="158" r="5.5" fill="#f0c19a"/>
+<rect x="249" y="108" width="12" height="18" rx="4" fill="#f0c19a"/>
+<g transform="rotate(-6 255 108)">
+<circle cx="255" cy="92" r="21" fill="#f0c19a"/>
+<path d="M234 90 A21 21 0 0 1 276 90 Q266 77 255 77 Q244 77 234 90Z" fill="#e4e8ee"/><circle cx="255" cy="66" r="10" fill="#e4e8ee"/><circle cx="255" cy="66" r="10" fill="none" stroke="#cdd4de" stroke-width="2"/>
+<g fill="#fff" fill-opacity=".3" stroke="#5a4030" stroke-width="1.6"><circle cx="246" cy="94" r="6.5"/><circle cx="264" cy="94" r="6.5"/></g><line x1="252.5" y1="93" x2="257.5" y2="93" stroke="#5a4030" stroke-width="1.6"/>
+<g fill="none" stroke="#5a4030" stroke-width="2" stroke-linecap="round"><path d="M241.5 95 q4.5 4 9 0"/><path d="M259.5 95 q4.5 4 9 0"/><path d="M249 104 q6 5 12 0"/></g>
+<circle cx="238" cy="102" r="3.6" fill="#f4968f" opacity=".65"/><circle cx="272" cy="102" r="3.6" fill="#f4968f" opacity=".65"/>
+</g>
+<line x1="236" y1="131" x2="222" y2="134" stroke="#ffd84d" stroke-width="14" stroke-linecap="round"/>
+<line x1="222" y1="134" x2="207" y2="111" stroke="#f0c19a" stroke-width="9.5" stroke-linecap="round"/>
+<circle cx="205" cy="108" r="7" fill="#f0c19a"/>
+<g transform="translate(214,72)"><g class="hrt"><path d="M0 4 C-7 -2 -4 -8 0 -4 C4 -8 7 -2 0 4Z" fill="#ff8a8a" transform="scale(1.8)"/></g></g>
+<g transform="translate(232,54)"><g class="hrt h2"><path d="M0 4 C-7 -2 -4 -8 0 -4 C4 -8 7 -2 0 4Z" fill="#ffb3b3" transform="scale(1.2)"/></g></g>
+<g transform="translate(198,58)"><g class="hrt h3"><path d="M0 4 C-7 -2 -4 -8 0 -4 C4 -8 7 -2 0 4Z" fill="#ffc9c9" transform="scale(.95)"/></g></g>
+</svg><div class="hb a">Mano po!</div><div class="hb b">Kaawaan ka ng Diyos.</div></div><div class="wm"><span class="lg"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+<g class="lb2"><path d="M29.5 4 H33.5 A11.5 11.5 0 0 1 45 15.5 A11.5 11.5 0 0 1 40 25 L43 35 L33.5 27 H29.5 A11.5 11.5 0 0 1 18 15.5 A11.5 11.5 0 0 1 29.5 4Z" fill="#ff9aa2"/>
+<path d="M0 4 C-7 -2 -4 -8 0 -4 C4 -8 7 -2 0 4Z" transform="translate(38,16.5) scale(1.2)" fill="#fff"/></g>
+<g class="lb1"><path d="M16 14 H21 A13 13 0 0 1 34 27 A13 13 0 0 1 21 40 H19 L5 46 L10 37 A13 13 0 0 1 3 27 A13 13 0 0 1 16 14Z" fill="#9ccdf7" style="stroke:var(--card);stroke-width:2.5;paint-order:stroke"/>
+<g fill="none" stroke="#17324a" stroke-width="2" stroke-linecap="round"><path d="M11 25 q3 3 6 0"/><path d="M20 25 q3 3 6 0"/><path d="M14.5 31 q4 4 8 0"/></g>
+<circle cx="9.5" cy="30" r="2" fill="#ff9aa2" opacity=".75"/><circle cx="27.5" cy="30" r="2" fill="#ff9aa2" opacity=".75"/></g>
+</svg></span><h1 class="g">APP<span class="oo">o</span></h1></div><p class="note" style="margin:10px 0 14px">Alalay sa araw-araw. Kasama sa bawat tanong.</p></div>
+<div class="card"><p>Ako si APPo. Tutulong ako sa kalusugan, pag-unawa, at kaligtasan online.</p>
+<h2>Wika</h2><div class="oprow"><button class="btn" data-lang="fil" onclick="setLang('fil')">Filipino</button><button class="btn" data-lang="en" onclick="setLang('en')">English</button><button class="btn" data-lang="tl" onclick="setLang('tl')">Taglish</button></div>
+<h2>Mas madaling basahin</h2><div class="oprow"><button class="btn" onclick="txt(1)">A+ Malaking text</button><button class="btn" onclick="hc()">Matingkad</button></div></div>
+<button class="btn p" style="width:100%;min-height:64px;font-size:1.1em" onclick="onb.style.display='none'">Magsimula</button><p class="note" style="text-align:center;margin-top:10px">Puwedeng laktawan ang setup.</p></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ic={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',cam:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',vol:'<path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/>',prev:'<path d="M19 20L9 12l10-8zM5 4v16"/>',next:'<path d="M5 4l10 8-10 8zM19 4v16"/>',pp:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',check:'<path d="M20 6L9 17l-5-5"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',zoom:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',alert:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',no:'<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>'};
+const I=(n,s=24,w=2.2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
+function icons(r=document){r.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=I(e.dataset.i,+e.dataset.s||24,e.dataset.i=='phone'?2.6:2.2))}
+const tabs=[['home','home','Home','APPo'],['care','heart','Alaga','Alaga sa Katawan'],['what','cam','Ano ’To?','Ano ’To?'],['safe','shield','Safe Ba?','Safe Ba ’To?'],['social','chat','Social','Social Guide']];
+$('nav').innerHTML=tabs.map(t=>`<button id="n-${t[0]}" onclick="tab('${t[0]}')">${I(t[1],26)}${t[2]}</button>`).join('');
+let fs=19,rt=.85,lang='fil';
+function tab(id){document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.id=='t-'+id));tabs.forEach(t=>{$('n-'+t[0]).classList.toggle('on',t[0]==id);if(t[0]==id)$('ttl').textContent=t[3]});speechSynthesis.cancel();$('view').scrollTop=0;if($('dock'))$('dock').classList.remove('sz');if(id=='home')today();if(id=='safe')autoSms()}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3200)}
+function txt(d){const o=fs;fs=Math.min(30,Math.max(16,fs+d*3));document.documentElement.style.setProperty('--fs',fs+'px');if(fs==o)toast(d>0?'Pinakamalaki na po ito.':'Pinakamaliit na po ito.')}
+function hc(){document.documentElement.classList.toggle('hc')}
+function helpText(){$('dock').classList.add('sz');txt(1);speak('Pinalaki ko na po ang text. Pindutin ang Okay na kapag sapat na.')}
+function sizeDone(){$('dock').classList.remove('sz');toast('Sige po, naitakda na ang laki ng text.')}
+function openS(h){$('sc').innerHTML=h;$('sheet').classList.add('on');icons($('sc'));syncLang()}
+function closeS(){$('sheet').classList.remove('on');speechSynthesis.cancel()}
+function A11y(){openS(`<h2>Settings</h2><div class="row"><button class="btn" data-lang="fil" onclick="setLang('fil')">Filipino</button><button class="btn" data-lang="en" onclick="setLang('en')">English</button><button class="btn" data-lang="tl" onclick="setLang('tl')">Taglish</button></div><div class="row"><button class="btn" onclick="txt(-1)">A− Maliit</button><button class="btn" onclick="txt(1)">A+ Malaki</button><button class="btn" onclick="hc()">Mataas na contrast</button><button class="btn" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme=='dark'?'light':'dark'">Dark / Light</button></div><p class="note">Walang nakikinig o nanonood sa background.</p><div class="row"><button class="btn" onclick="wipe()">Burahin ang data</button><button class="btn p" onclick="closeS()">Isara</button></div>`)}
+function wipe(){meds=[];renderMeds();today();endS();closeS();toast('Nabura na ang data.')}
+function setLang(l){lang=l;applyLang();syncLang();speak({fil:'Magandang araw po! Si APPo po ito.',en:'Hello! This is APPo, here to help you.',tl:'Hello po! Si APPo ito, ready to help.'}[l])}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spk(t));u.rate=rt;u.lang=lang=='en'?'en-US':'fil-PH';speechSynthesis.speak(u)}catch(e){toast('Hindi available ang boses. Basahin na lang po ang text.')}}
+function voice(){openS(`<div style="text-align:center"><div class="pulse"><i data-i="mic" data-s="40"></i></div><h2>Nakikinig po ako…</h2><p class="note">Bukas ang mikropono (simulated)</p></div>`);setTimeout(()=>{$('sc').innerHTML=`<div class="bub me">Ano itong nakita ko sa Facebook?</div><div class="bub ap">Basahin ko po ba o ipaliwanag?</div><div class="row"><button class="btn p" onclick="closeS();tab('social')">Buksan ang Social Guide</button><button class="btn" onclick="closeS()">Isara</button></div>`},1800)}
+/* care */
+let meds=[{n:'Gamot sa presyon',t:'09:30',s:1},{n:'Bitamina',t:'12:00',s:1},{n:'Gamot sa gabi',t:'19:30',s:0}];
+const fmt=t=>{let[h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?'AM':'PM')};
+const mm=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+function renderMeds(){const el=$('meds');if(!meds.length){el.innerHTML='<p class="note">Walang gamot na nakalista.</p>';return}
+let ys=[],pv=-1e9;meds.forEach(m=>{const f=Math.min(1,Math.max(0,(mm(m.t)-300)/1020));const y=Math.max(46+f*240,pv+88);ys.push(y);pv=y});
+const H=Math.round(Math.max(300,pv+60)),fill=Math.max(0,...meds.map((m,i)=>m.s?ys[i]+6:0));
+el.innerHTML=`<div class="day" style="height:${H}px"><div class="cap" style="height:${H}px"><div class="fill" style="height:${fill}px"></div><span class="si" style="top:12px">${I('sun',26)}</span><span class="si" style="bottom:12px">${I('moon',24)}</span></div>`+meds.map((m,i)=>`<button class="dose" style="top:${Math.round(ys[i])}px" aria-pressed="${!!m.s}" aria-label="${m.n}, ${fmt(m.t)}. Nakita ang paalala" onclick="meds[${i}].s=!meds[${i}].s;renderMeds();today()"><span class="dm${m.s?' on':''}">${I(m.s?'check':'pill',24,m.s?3:2.2)}</span><span class="dl"><b>${fmt(m.t)}</b><span>${m.n}</span><small>${m.s?'Nakita ang paalala':'Naghihintay'}</small></span></button>`).join('')+'</div>'}
+function addMed(){openS(`<h2>Bagong gamot</h2><div class="fld" style="grid-template-columns:1fr"><label>Pangalan ng gamot<input class="in" id="mn" placeholder="Hal. Bitamina C"></label><label>Anong oras?<input type="time" id="mt" value="18:00"></label></div><p class="note">Iskedyul ng doktor lang ang ilagay.</p><div class="row"><button class="btn p" onclick="saveMed()">I-save</button><button class="btn" onclick="closeS()">Kanselahin</button></div>`)}
+function saveMed(){const n=$('mn').value.trim();if(!n){toast('Isulat muna ang pangalan.');return}meds.push({n,t:$('mt').value||'18:00',s:0});meds.sort((a,b)=>a.t.localeCompare(b.t));renderMeds();today();closeS();toast('Naidagdag na po.')}
+function today(){const d=new Date().getHours();$('hello').innerHTML='Magandang '+(d<12?'Umaga':d<13?'Tanghali':d<18?'Hapon':'Gabi')+',<br>Lola Aida!';summ()}
+function summ(){const dm=meds.filter(m=>m.s).length,nm=meds.find(m=>!m.s),dr=rem.filter(r=>r.s).length,nr=rem.find(r=>!r.s);
+$('rg1').style.setProperty('--p',meds.length?dm/meds.length*100:0);$('rt1').textContent=dm+'/'+meds.length;$('rs1').textContent=!meds.length?'Walang gamot':nm?'Susunod: '+fmt(nm.t):'Tapos na lahat';
+$('rg2').style.setProperty('--p',rem.length?dr/rem.length*100:0);$('rt2').textContent=dr+'/'+rem.length;$('rs2').textContent=!rem.length?'Walang paalala':nr?'Susunod: '+nr.n:'Tapos na lahat'}
+let rem=[{n:'Uminom ng tubig bago mag-almusal.',t:'7:00 AM',s:0},{n:'Dalhin ang payong at susi paglabas ng bahay.',t:'Bago lumabas',s:0},{n:'Tawagan si Jun-Jun bago mag-tanghali.',t:'11:30 AM',s:1},{n:'I-lock ang pinto at patayin ang kalan bago matulog.',t:'Bago matulog',s:0}];
+function renderRem(){$('rems').innerHTML=rem.map((r,i)=>`<div class="rem${r.s?' done':''}"><button class="chk ${r.s?'on':''}" onclick="rem[${i}].s=!rem[${i}].s;renderRem()" aria-pressed="${!!r.s}" aria-label="Tapos na: ${r.n}">${I('check',22,3)}</button><div class="rt"><span>${r.n}</span><div class="note">${r.t}</div></div></div>`).join('');const d=rem.filter(r=>r.s).length;$('rcount').textContent=d+' sa '+rem.length+' ang tapos na';homeRems()}
+function homeRems(){summ()}
+function addRem(){openS(`<h2>Bagong paalala</h2><div class="fld" style="grid-template-columns:1fr"><label>Ano ang paalala?<input class="in" id="rtx" placeholder="Hal. Uminom ng tubig"></label><label>Anong oras?<input type="time" id="rtm" value="09:00"></label></div><div class="row"><button class="btn p" onclick="saveRem()">I-save</button><button class="btn" onclick="closeS()">Kanselahin</button></div>`)}
+function saveRem(){const n=$('rtx').value.trim();if(!n){toast('Isulat muna ang paalala.');return}rem.push({n,t:fmt($('rtm').value||'09:00'),s:0});renderRem();closeS();tab('care');toast('Naidagdag na po.')}
+let hist=[{h:7.5,k:-4},{h:6,k:-3},{h:8,k:-2},{h:7,k:-1}];
+const WD=['Lin','Lun','Mar','Miy','Huw','Biy','Sab'],MO=['Ene','Peb','Mar','Abr','May','Hun','Hul','Ago','Set','Okt','Nob','Dis'];
+function sleep(add){const[a,b]=[$('bed').value,$('wake').value].map(v=>v.split(':').reduce((x,y)=>x*60+ +y));const d=+((b-a+1440)%1440/60).toFixed(1);if(add){const l=hist[hist.length-1];if(l&&l.k==-1)l.h=d;else hist.push({h:d,k:-1});hist=hist.slice(-7);$('sres').textContent='Tinatayang '+d+' oras ang tulog.'}$('hist').innerHTML=hist.map((e,i)=>{const t=new Date();t.setDate(t.getDate()+e.k);const now=i==hist.length-1;return `<div class="hr${now?' now':''}"><div class="hd">${now?'<span class="chip">Kagabi</span>':'<span>'+WD[t.getDay()]+'</span>'}<small>${MO[t.getMonth()]} ${t.getDate()}</small></div><div class="trk"><span class="bar" style="width:${e.h*10}%"></span></div><b>${e.h}h</b></div>`}).join('')}
+/* what */
+const label='PARACETAMOL 500 mg TABLET\nUminom ng 1 tablet kada 4 hanggang 6 na oras kung kinakailangan.\nHuwag lumampas sa 8 tablet sa loob ng 24 oras.\nItago sa malamig at tuyong lugar.\nExp: 08/2027';
+function snap(b){if(b){$('wres').innerHTML=`<div class="card"><span class="tag warn">${I('alert',20)} Malabo ang litrato</span><p style="margin-top:10px">Malabo po. Kunan muli sa maliwanag.</p><button class="btn p" onclick="snap()">Kunan muli</button></div>`;return}
+$('wres').innerHTML=`<div class="card"><span class="tag ok">${I('check',20,3)} Nabasa (sample)</span><pre id="lt" style="white-space:pre-wrap;font:inherit;margin:12px 0">${label}</pre><div class="row"><button class="btn p" onclick="speak(label.replace(/\\n/g,'. '))">${I('vol')} Basahin</button><button class="btn" onclick="lt.style.fontSize=(parseFloat(getComputedStyle(lt).fontSize)+5)+'px'">${I('zoom')} Palakihin</button></div></div><div class="card"><h2>Itanong kay APPo</h2><div class="chips"><button class="btn sm" onclick="wa(0)">Ano po ito?</button><button class="btn sm" onclick="wa(1)">Ano ang tatandaan?</button><button class="btn sm" onclick="wa(2)">Mas simple po</button></div><div id="wans"></div></div>`}
+function wa(i){const q=['Ano po ito?','Ano ang dapat kong tandaan?','Paki-explain nang mas simple.'],a=['Paracetamol po, 500 mg bawat tableta.','1 tablet kada 4–6 oras kung kailangan. Hindi hihigit sa 8 sa isang araw. Duda? Itanong sa parmasyutiko.','Isang tableta lang bawat beses. Huwag sobra sa 8 sa isang araw.'];$('wans').innerHTML=`<div class="bub me">${q[i]}</div><div class="bub ap">${a[i]}</div>`;speak(a[i])}
+/* safety */
+const sig=[[/https?:\/\/|\bbit\.ly|\b(click|link)\b/i,'May link na pinapapindot.'],[/\b(won|prize|premyo|panalo|congratulations|giveaway)\b/i,'Hindi inaasahang premyo o pera.'],[/\b(otp|code|password|pin)\b/i,'Humihingi ng code o password.'],[/\b(now|agad|urgent|ngayon din|immediately|expire)\b/i,'Minamadali kayo.'],[/\b(gcash|maya|bank|bangko|send money|padala ng pera|pay)\b/i,'May kinalaman sa pera o account.'],[/\b(install|download app)\b/i,'Pinapa-install ang app.'],[/\b(tumawag|nagpakilala|caller|pulis)\b/i,'May nagpakilala na hindi kilala.'],[/\b(sikreto|secret)\b|huwag.*sabihin/i,'Pinapasekreto.'],[/\b(hinihingi|humihingi|hingi)\b/i,'May hinihingi sa inyo.']];
+const an=t=>sig.filter(s=>s[0].test(t)).map(s=>s[1]);
+const esc=t=>t.replace(/</g,'&lt;');
+const lvl=t=>{const n=an(t).length;return n>=3?'bad':n?'warn':'ok'};
+function verdict(t,src){const f=an(t),n=f.length;const c=n>=3?['bad','no','Mataas ang panganib','Parang scam ito.','Huwag pindutin o sumagot. Itanong sa pamilya.']:n?['warn','alert','Kahina-hinala','Medyo kahina-hinala ito.','Itanong muna sa pamilya.']:['ok','check','Mukhang ligtas','Walang kahina-hinala dito.',''];
+SV=c[2]+'. '+c[3]+' '+c[4];$('sres2').innerHTML=`<div class="card"><span class="tag ${c[0]}">${I(c[1],20,2.6)} ${c[2]}</span><p style="margin-top:8px">${c[3]}</p>${n?'<ul>'+f.slice(0,2).map(x=>'<li>'+x+'</li>').join('')+'</ul>':''}${c[4]?'<p><b>'+c[4]+'</b></p>':''}${src?'<p class="note">'+src+'</p>':''}<button class="btn sm" onclick="speak(SV)">${I('vol')} Pakinggan</button></div>`;
+$('sres2').scrollIntoView({behavior:'smooth',block:'start'});return c[2]+'. '+c[3]+' '+c[4]}
+/* auto SMS (simulated) */
+const pool=[{f:'GCash-Alert',t:'URGENT: Na-lock ang account mo. Click http://bit.ly/gcash-verify at ibigay ang OTP ngayon din.'},{f:'Jun-Jun',t:'Lola, nasa bahay na po ako mamaya. Magdadala ako ng ulam. Ingat po!'},{f:'0917-xxx-4521',t:'Congratulations! You won ₱50,000. Click this link now to claim your prize! http://bit.ly/claim-now'}];
+let SV='',inbox=[],pi=0,aD=0;
+const LV={bad:['Scam','no'],warn:['Kahina-hinala','alert'],ok:['Mukhang ligtas','check']};
+function renderInbox(){$('inbox').innerHTML=inbox.length?inbox.map((m,i)=>`<button class="sx" onclick="openSms(${i})"><span class="sd ${m.lv}">${I(LV[m.lv][1],22,2.6)}</span><span class="st"><b>${m.f}${m.n?' <em>Bago</em>':''}</b><span>${esc(m.t)}</span><small>${LV[m.lv][0]}</small></span></button>`).join(''):'<p class="note">Walang bagong SMS.</p>';$('n-safe').classList.toggle('bd',inbox.some(m=>m.n))}
+function newSms(auto){if(auto&&!$('aut').classList.contains('on'))return;const m=pool[pi++%pool.length];inbox.unshift({f:m.f,t:m.t,n:1,lv:lvl(m.t)});renderInbox();toast('May bagong SMS. Sinuri na ni APPo.')}
+function openSms(i){const m=inbox[i];m.n=0;renderInbox();verdict(m.t,'Mula sa: '+m.f)}
+function togAuto(){const b=$('aut'),o=b.classList.toggle('on');b.setAttribute('aria-checked',o);toast(o?'Bukas ang awtomatikong pagsuri.':'Sarado ang awtomatikong pagsuri.')}
+function autoSms(){if(aD)return;aD=1;setTimeout(()=>newSms(1),3500)}
+/* verbal scenario */
+let rec=null,tk2=0;
+function tell(){const tk=++tk2,SR=window.SpeechRecognition||window.webkitSpeechRecognition;speechSynthesis.cancel();
+$('story').innerHTML=`<div class="listen"><div class="pulse" style="width:56px;height:56px;margin:0;flex:none">${I('mic',28)}</div><div style="flex:1"><b>Nakikinig po ako…</b><div class="note">Ikuwento ang nangyari.</div></div><button class="btn sm" onclick="stopTell()">Itigil</button></div>`;
+const sim=()=>setTimeout(()=>{if(tk==tk2)told(tr('Tumawag po ang nagpakilalang taga-bangko. Hinihingi niya ang OTP ko at minamadali ako agad.'),1)},2200);
+if(!SR)return sim();try{rec=new SR();rec.lang=lang=='en'?'en-US':'fil-PH';rec.onresult=e=>{if(tk==tk2)told(e.results[0][0].transcript)};rec.onerror=()=>{if(tk==tk2)sim()};rec.onend=()=>{if(tk==tk2)sim()};rec.start()}catch(e){sim()}}
+function stopTell(){tk2++;try{rec&&rec.stop()}catch(e){}$('story').innerHTML=''}
+function told(t,sm){tk2++;$('story').innerHTML=`<div class="bub me">${esc(t)}</div>`;const r=verdict(t,sm?'Sample na kuwento (simulated).':'');speak(r)}
+/* social */
+const posts=[{a:'Balita Ngayon PH (sample)',t:'BREAKING! Lahat ng senior citizen ay makakatanggap ng ₱10,000 sa susunod na linggo. Mag-register agad gamit ang link na ito: http://bit.ly/senior10k'},{a:'Aling Nena’s Kitchen (sample)',t:'Masarap na champorado ngayong umaga! Gamitin ang malagkit na bigas at tablea. Pakuluan ng 20 minuto. Magluto po tayo!'}];
+function pause(){speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()}
+const QA=[
+{i:'cam',l:'Mag-video call',q:'Paano mag-video call sa pamilya?',re:/video|tawag|\bcall\b/i,a:['Buksan ang Messenger.','Piliin ang pangalan ng taong tatawagan.','I-tap ang icon ng video camera sa itaas.','Hintayin silang sumagot. Ang pulang button ay pangtapos ng tawag.'],n:'Kailangan ng internet.'},
+{i:'shield',l:'Scam ba ito?',q:'Paano ko malalaman kung scam ang post o mensahe?',re:/scam|niloko|link|otp|premyo|ligtas|mapanlinlang/i,a:['May pinapapindot na link o pinapa-install na app? Mag-ingat.','Humihingi ng code, password, o pera? Huwag magbigay.','Minamadali kayo o may “panalo” na hindi sinalihan? Scam ito.','Itanong muna sa pamilya.'],n:'Mag-ingat po palagi.',go:'safe'},
+{i:'img',l:'Mag-share ng litrato',q:'Paano mag-share ng litrato?',re:/litrato|larawan|photo|picture|mag-?post/i,a:['I-tap ang “Ano’ng iniisip mo?” sa itaas.','I-tap ang Photo, tapos pumili ng litrato.','Piliin kung sino ang makakakita, halimbawa Friends lang.','I-tap ang Post.'],n:'Baka bahagyang iba ang itsura.'},
+{i:'bulb',l:'Like, Share, Comment',q:'Ano ang ibig sabihin ng Like, Share, at Comment?',re:/\blike\b|share|comment|react|ibig sabihin/i,a:['Like: ipinapakita na gusto ninyo ito.','Comment: sumusulat ng sagot sa post.','Share: ipinapasa ang post sa iba.'],n:'Huwag mag-share kung hindi sigurado.'},
+{i:'chat',l:'Mag-message',q:'Paano mag-message sa pamilya ko?',re:/message|mensahe|chat|messenger/i,a:['Buksan ang Messenger.','I-tap ang search at i-type ang pangalan ng kausap.','Piliin ang pangalan, tapos isulat ang mensahe sa ibaba.','Puwede ring i-tap ang mikropono para magsalita, tapos i-tap ang send.']},
+{i:'list',l:'Totoo ba ang balita?',q:'Paano malalaman kung totoo ang balita?',re:/balita|totoo|fake|news|peke/i,a:['Tingnan kung sino ang nag-post. Opisyal ba ang page?','Tingnan ang petsa. Baka luma na ang balita.','Hanapin kung may ibang kilalang news source na nag-uulat nito.','Mag-ingat sa post na sobrang madiin o nagsasabing “i-share agad!”. Kung duda, huwag i-share.']},
+{i:'alert',l:'Hindi dapat i-post',q:'Ano ang hindi dapat ibahagi online?',re:/ibahagi|privacy|pribado|personal|password/i,a:['Huwag ibigay ang OTP, password, o PIN kahit kanino.','Huwag mag-post ng litrato ng ID, ATM card, o resibong may account number.','Huwag ilagay ang buong birthday, address, o kung kailan kayo wala sa bahay.','Kung hindi sigurado, itanong muna sa pamilya.']},
+{i:'no',l:'I-block ang nanggugulo',q:'Paano i-block ang nanggugulo?',re:/block|nanggugulo|bastos|harass|istorbo/i,a:['Buksan ang profile ng taong nanggugulo.','I-tap ang tatlong tuldok (…).','Piliin ang Block, tapos kumpirmahin.','Kung scam o bastos ang ginagawa, piliin din ang Report.']}
+];
+const GREET='Magandang araw po! Ano ang gusto ninyong malaman? Pumili sa ibaba.';
+let LA='',qs=0;
+function say(m,sp){$('chat').insertAdjacentHTML('beforeend','<div class="bub ap">'+m+'</div>');if(sp)speak(sp===1?m:sp)}
+function you(m){$('chat').insertAdjacentHTML('beforeend','<div class="bub me">'+m+'</div>')}
+function renderQP(){const c=$('qp');if(!qs){c.className='qp';c.innerHTML=QA.map((x,i)=>`<button class="btn" onclick="qa(${i})"><span class="qi">${I(x.i,26)}</span>${x.l}</button>`).join('')}else{c.className='chips';c.innerHTML=QA.map((x,i)=>`<button class="btn sm" onclick="qa(${i})">${x.l}</button>`).join('')}}
+function qa(i){you(QA[i].q);answer(QA[i])}
+function answer(x){qs=1;LA=x.a.map((s,j)=>(j+1)+'. '+tr(s)).join(' ')+(x.n?' '+tr(x.n):'');say(`<b>${x.l}</b><ol>${x.a.map(s=>'<li>'+s+'</li>').join('')}</ol>${x.n?'<p class="nt">'+x.n+'</p>':''}<div class="row" style="margin:6px 0 0"><button class="btn sm" onclick="speak(LA)">${I('vol')} Pakinggan</button><button class="btn sm" onclick="speechSynthesis.cancel()">${I('stop')} Itigil</button>${x.go?`<button class="btn sm p" onclick="tab('${x.go}')">${I('shield')} Suriin sa Safe Ba ’To?</button>`:''}</div>`,LA);renderQP();$('chat').lastElementChild.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function ask(t){t=(t||'').trim();if(!t)return toast('Pumili po sa listahan o mag-type ng tanong.');you(t.replace(/</g,'&lt;'));$('q').value='';const x=QA.find(x=>x.re.test(t));if(x)answer(x);else{qs=1;say('Hindi ko po sigurado ang sagot diyan mula sa sample na ito. Pumili po sa mga karaniwang tanong sa ibaba, o itanong sa pamilya.',1);renderQP()}}
+function endS(){speechSynthesis.cancel();qs=0;$('chat').innerHTML='';say(GREET);renderQP()}
+ic.sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';ic.pill='<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>';ic.plus='<path d="M12 5v14M5 12h14"/>';ic.bolt='<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>';ic.img='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>';
+const cm=[['Label ng gamot','Ituro sa label. Siguraduhing maliwanag.'],['Pagkain','Ituro ang likod ng pakete.'],['Maliit na text','Ituro ang maliit na sulat. Papalakihin ko.'],['Bagay','Ituro ang bagay. Sasabihin ko kung hindi sigurado.']];
+let stream=null,cmi=0,fl=0;
+function setMode(i){cmi=i;$('modes').innerHTML=cm.map((m,j)=>`<button class="${j==i?'on':''}" onclick="setMode(${j})">${m[0]}</button>`).join('')+'<button onclick="shoot(1)">Test: malabo</button>';$('vfmsg').textContent=cm[i][1]}
+async function openCam(){$('cam').classList.add('on');setMode(0);try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('vid').srcObject=stream;$('vid').style.display='block';$('sim').style.display='none'}catch(e){$('vid').style.display='none';$('sim').style.display='grid';$('vfmsg').textContent='Walang camera dito. Sample na larawan ang gamit.'}}
+function closeCam(){$('cam').classList.remove('on');if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function shoot(b){const f=$('fl');f.style.transition='none';f.style.opacity=1;requestAnimationFrame(()=>{f.style.transition='opacity .4s';f.style.opacity=0});$('vfmsg').textContent='Binabasa ni APPo…';setTimeout(()=>{closeCam();snap(b);$('view').scrollTop=0},1100)}
+function flash(){fl=!fl;$('vfmsg').textContent='Flash: '+(fl?'bukas':'sarado')}
+function gal(){$('vfmsg').textContent='Sa totoong app, makakapili kayo ng litrato mula sa gallery.'}
+function tipC(){speak(cm[cmi][1])}
+/* overlay */
+ic.elder='<circle cx="12" cy="8.5" r="4"/><path d="M4.5 21.5c.6-4 3.5-6.2 7.5-6.2s6.9 2.200 7.5 6.2"/><circle cx="10.3" cy="8.7" r="1.2"/><circle cx="13.7" cy="8.7" r="1.2"/><path d="M11.5 8.7h1M8.4 7c.4-2.300 1.800-3.500 3.600-3.500s3.200 1.200 3.600 3.500"/>';ic.minus='<path d="M5 12h14"/>';
+const fp=[posts[0],{a:'Jun-Jun, pamangkin (sample)',t:'Kumain kami sa labas kanina. Ang saya ng pamilya!'},posts[1]];
+let OP=fp[0],OT='',ocs=26,otk=0;
+const sents=t=>t.match(/[^.!?]+[.!?]*/g).map(s=>s.trim());
+function ovOpen(){$('ov').classList.add('on');$('feed').innerHTML='<div class="hint">I-tap ang bilog na APPo sa sulok. Puwede itong hilahin.</div>'+fp.map(p=>`<div class="fp"><div class="fa"><div class="av">${p.a[0]}</div><b>${p.a}</b></div><div>${p.t}</div><div class="ph"></div><div class="rx"><span>Like</span><span>Comment</span><span>Share</span></div></div>`).join('');$('feed').scrollTop=0;ovMin();icons($('ov'))}
+function ovClose(){ovMin();$('ov').classList.remove('on')}
+function ovCur(){const f=$('feed'),r=f.getBoundingClientRect(),m=r.top+r.height*.4;let c=0;f.querySelectorAll('.fp').forEach((e,i)=>{if(e.getBoundingClientRect().top<=m)c=i});return OP=fp[c]}
+function ovShow(){ovCur();$('onow').textContent='Post ni '+OP.a;$('oout').innerHTML='';$('opn').classList.add('on');$('bub').style.display='none'}
+function ovMin(){otk++;speechSynthesis.cancel();$('opn').classList.remove('on');$('bub').style.display='grid'}
+function ovOut(h){$('oout').innerHTML=h;icons($('oout'))}
+function ovStop(){otk++;speechSynthesis.cancel();ovOut('')}
+function ovRead(){const s=sents(OP.t),tk=++otk;speechSynthesis.cancel();let i=0;const go=()=>{if(tk!=otk)return;if(i>=s.length)return ovOut(`<span class="tag ok">${I('check',20,3)} Tapos nang basahin</span><div class="row"><button class="btn sm" onclick="ovRead()">Ulitin</button></div>`);ovOut(`<div class="clr" style="--cs:22px">${s.map((x,j)=>j==i?'<mark>'+x+'</mark>':x).join(' ')}</div><div class="row"><button class="btn sm" onclick="pause()">${I('pp')} Pause / Resume</button><button class="btn sm" onclick="ovStop()">${I('stop')} Itigil</button></div>`);try{const u=new SpeechSynthesisUtterance(s[i]);u.rate=rt;u.lang='fil-PH';u.onend=()=>{if(tk==otk){i++;go()}};speechSynthesis.speak(u)}catch(e){toast('Hindi available ang boses. Basahin na lang po ang text.')}};go()}
+function ovClear(){otk++;speechSynthesis.cancel();const h=sents(OP.t).map(s=>'<p>'+s.replace(/https?:\/\/\S+/g,'<span class="lk">link</span>')+'</p>').join('');ovOut(`<div class="clr" style="--cs:${ocs}px">${h}</div><div class="row"><button class="btn sm" onclick="ocs=Math.min(40,ocs+4);ovClear()">A+ Palakihin</button><button class="btn sm" onclick="ocs=Math.max(20,ocs-4);ovClear()">A− Paliitin</button></div>`)}
+function ovExp(){otk++;const r=an(OP.t).length>=2;OT=r?'Sabi ng post, may ₱10,000 ang seniors. Baka scam ito. May link na hindi kilala.':OP==posts[1]?'Paraan ng pagluluto ng champorado. Walang hinihingi.':'Kuwento ng pamilya. Walang hinihingi.';ovOut(`<div class="bub ap" style="max-width:100%;margin:0">${OT}</div><div class="row"><button class="btn sm" onclick="speak(OT)">${I('vol')} Pakinggan</button></div>`);speak(OT)}
+function ovSafe(){otk++;const f=an(OP.t);OT=f.length?(f.length>=3?'Mataas ang panganib. ':'Kahina-hinala. ')+f.join(' ')+' Huwag munang pindutin ang link.':'Walang halatang palatandaan ng scam, pero mag-ingat pa rin.';ovOut(f.length?`<span class="tag ${f.length>=3?'bad':'warn'}">${I(f.length>=3?'no':'alert',20,2.6)} ${f.length>=3?'Mataas ang panganib':'Kahina-hinala'}</span><ul>${f.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="note">Itanong sa pamilya bago pindutin.</p><button class="btn sm" onclick="speak(OT)">${I('vol')} Pakinggan</button>`:`<span class="tag ok">${I('check',20,3)} Mag-ingat pa rin</span><p class="note">Mag-ingat pa rin.</p>`);speak(OT)}
+(function(){const b=$('bub');let d=null;b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),o=$('ov').getBoundingClientRect();d={x:e.clientX,y:e.clientY,l:r.left-o.left,t:r.top-o.top,m:0};b.setPointerCapture(e.pointerId)});
+b.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>8)d.m=1;if(d.m){const o=$('ov').getBoundingClientRect();b.style.right='auto';b.style.bottom='auto';b.style.left=Math.max(6,Math.min(o.width-74,d.l+dx))+'px';b.style.top=Math.max(60,Math.min(o.height-90,d.t+dy))+'px'}});
+b.addEventListener('pointerup',()=>{if(!d)return;const m=d.m;d=null;if(!m)return ovShow();const o=$('ov').getBoundingClientRect(),r=b.getBoundingClientRect();b.style.left=(r.left-o.left+34<o.width/2?10:o.width-78)+'px'});
+b.addEventListener('click',e=>{if(e.detail===0)ovShow()})})();
+
+const EN={"Parang scam ito. Huwag munang pindutin.": "This looks like a scam. Don’t tap it yet.", "Mag-click dito": "Click here", "Halimbawa: si Lola ay nag-i-scroll sa Facebook, at nakikita ni APPo ang scam": "Example: Lola scrolls through Facebook, and APPo spots a scam", "Kagabi": "Last night", "Lin":"Sun","Lun":"Mon","Mar":"Tue","Miy":"Wed","Huw":"Thu","Biy":"Fri","Sab":"Sat", "Kaawaan ka ng Diyos.": "God bless you.", "Ano ’To?": "What’s This?", "Safe Ba ’To?": "Is This Safe?", "Safe Ba?": "Safe?", "Alaga": "Care", "Alaga sa Katawan": "Body Care", "Ano ang kailangan ninyo?": "What do you need?", "Mga paalala": "Reminders", "Mga Paalala": "Reminders", "Iturо at alamin": "Point and learn", "Ituro at alamin": "Point and learn", "Scam ba o hindi?": "Scam or not?", "Pahinga": "Rest", "Tulong sa Facebook at online": "Help with Facebook and online", "Gamot": "Medicine", "Screentime": "Screen time", "3.5 oras ngayong araw": "3.5 hours today", "Tapos na lahat": "All done", "Walang gamot": "No medicine", "Walang paalala": "No reminders", "Palakihin ang text": "Bigger text", "Magsalita": "Speak", "Magdagdag ng paalala": "Add a reminder", "Magdagdag ng gamot": "Add medicine", "Okay na": "Done", "A+ Malaki": "A+ Large", "A− Maliit": "A− Small", "Mataas na contrast": "High contrast", "Walang nakikinig o nanonood sa background.": "Nobody is listening or watching in the background.", "Burahin ang data": "Delete data", "Isara": "Close", "Nakikinig po ako…": "I am listening…", "Bukas ang mikropono (simulated)": "Microphone is on (simulated)", "Ano itong nakita ko sa Facebook?": "What is this I saw on Facebook?", "Basahin ko po ba o ipaliwanag?": "Should I read it or explain it?", "Buksan ang Social Guide": "Open Social Guide", "Alalay sa araw-araw. Kasama sa bawat tanong.": "Your daily helper. With you for every question.", "Ako si APPo. Tutulong ako sa kalusugan, pag-unawa, at kaligtasan online.": "I am APPo. I help with health, understanding things, and staying safe online.", "Wika": "Language", "Mas madaling basahin": "Easier to read", "A+ Malaking text": "A+ Large text", "Matingkad": "High contrast", "Magsimula": "Start", "Puwedeng laktawan ang setup.": "You can skip the setup.", "I-tap kapag nakita na ang paalala. Iskedyul ng doktor lang ang ilagay.": "Tap when you see the reminder. Only enter your doctor’s schedule.", "Naghihintay": "Waiting", "Nakita ang paalala": "Reminder seen", "Walang gamot na nakalista.": "No medicine listed.", "Gamot sa presyon": "Blood pressure medicine", "Bitamina": "Vitamin", "Gamot sa gabi": "Night medicine", "Kay Jun-Jun at sa inyo. I-tap ang bilog kapag tapos na.": "From Jun-Jun and you. Tap the circle when done.", "Uminom ng tubig bago mag-almusal.": "Drink water before breakfast.", "Dalhin ang payong at susi paglabas ng bahay.": "Bring your umbrella and keys when leaving the house.", "Tawagan si Jun-Jun bago mag-tanghali.": "Call Jun-Jun before noon.", "I-lock ang pinto at patayin ang kalan bago matulog.": "Lock the door and turn off the stove before bed.", "Bago lumabas": "Before going out", "Bago matulog": "Before bed", "Tulog": "Sleep", "Tantiya lang, galing sa oras na inilagay ninyo.": "Just an estimate, from the times you entered.", "Matulog": "Bedtime", "Gumising": "Wake up", "I-save": "Save", "Mga nakaraang gabi": "Past nights", "Bagong gamot": "New medicine", "Pangalan ng gamot": "Medicine name", "Bagong paalala": "New reminder", "Ano ang paalala?": "What is the reminder?", "Anong oras?": "What time?", "Kanselahin": "Cancel", "Iskedyul ng doktor lang ang ilagay.": "Only enter your doctor’s schedule.", "Ituro ang camera": "Point the camera", "1 Ituro": "1 Point", "2 Kunan": "2 Snap", "3 Basahin": "3 Read", "Babasahin ko po para sa inyo. (Sample na gamot)": "I will read it for you. (Sample medicine)", "Buksan ang camera": "Open camera", "Subukan: malabong litrato": "Try: blurry photo", "Ano ang puwedeng ituro?": "What can you point at?", "Pagkain": "Food", "Maliit na text": "Small text", "Bagay": "Things", "Nabasa (sample)": "Read (sample)", "Uminom ng 1 tablet kada 4 hanggang 6 na oras kung kinakailangan.": "Take 1 tablet every 4 to 6 hours if needed.", "Huwag lumampas sa 8 tablet sa loob ng 24 oras.": "Do not take more than 8 tablets in 24 hours.", "Itago sa malamig at tuyong lugar.": "Keep in a cool, dry place.", "Basahin": "Read aloud", "Palakihin": "Enlarge", "Itanong kay APPo": "Ask APPo", "Ano po ito?": "What is this?", "Ano ang tatandaan?": "What should I remember?", "Mas simple po": "Simpler please", "Ano ang dapat kong tandaan?": "What should I remember?", "Paki-explain nang mas simple.": "Please explain more simply.", "Paracetamol po, 500 mg bawat tableta.": "This is Paracetamol, 500 mg per tablet.", "1 tablet kada 4–6 oras kung kailangan. Hindi hihigit sa 8 sa isang araw. Duda? Itanong sa parmasyutiko.": "1 tablet every 4 to 6 hours if needed. No more than 8 a day. Not sure? Ask the pharmacist.", "Isang tableta lang bawat beses. Huwag sobra sa 8 sa isang araw.": "Only one tablet at a time. Not more than 8 a day.", "Malabo ang litrato": "Photo is blurry", "Malabo po. Kunan muli sa maliwanag.": "Too blurry. Please retake it in better light.", "Kunan muli": "Retake", "Label ng gamot": "Medicine label", "Ituro sa label. Siguraduhing maliwanag.": "Point at the label. Make sure it is bright.", "Ituro ang likod ng pakete.": "Point at the back of the package.", "Ituro ang maliit na sulat. Papalakihin ko.": "Point at the small writing. I will enlarge it.", "Ituro ang bagay. Sasabihin ko kung hindi sigurado.": "Point at the thing. I will say if I am not sure.", "Test: malabo": "Test: blurry", "Binabasa ni APPo…": "APPo is reading…", "Sa totoong app, makakapili kayo ng litrato mula sa gallery.": "In the real app, you can pick a photo from your gallery.", "Walang camera dito. Sample na larawan ang gamit.": "No camera here. Using a sample picture.", "Bukas lang ang camera habang ginagamit. Walang sine-save.": "The camera is only on while in use. Nothing is saved.", "Bagong SMS": "New SMS", "Awtomatikong suriin": "Check automatically", "Walang bagong SMS.": "No new SMS.", "Bago": "New", "Subukan: may bagong SMS": "Try: a new SMS arrives", "Totoong app: Android lang, kailangan ng permiso sa SMS.": "Real app: Android only, needs SMS permission.", "Ikuwento ang nangyari": "Tell what happened", "Sabihin kung ano ang nangyari. Sasabihin ko kung scam.": "Say what happened. I will tell you if it is a scam.", "Itigil": "Stop", "Ikuwento ang nangyari.": "Tell me what happened.", "Sample na kuwento (simulated).": "Sample story (simulated).", "Mataas ang panganib": "High risk", "Kahina-hinala": "Suspicious", "Mukhang ligtas": "Looks safe", "Scam": "Scam", "Parang scam ito.": "This looks like a scam.", "Medyo kahina-hinala ito.": "This looks a bit suspicious.", "Walang kahina-hinala dito.": "Nothing suspicious here.", "Huwag pindutin o sumagot. Itanong sa pamilya.": "Do not tap or reply. Ask family.", "Itanong muna sa pamilya.": "Ask family first.", "Pakinggan": "Listen", "May link na pinapapindot.": "Asks you to tap a link.", "Hindi inaasahang premyo o pera.": "Unexpected prize or money.", "Humihingi ng code o password.": "Asks for a code or password.", "Minamadali kayo.": "Rushing you.", "May kinalaman sa pera o account.": "Involves money or an account.", "Pinapa-install ang app.": "Asks you to install an app.", "May nagpakilala na hindi kilala.": "Someone unknown is claiming to be someone.", "Pinapasekreto.": "Asks you to keep it secret.", "May hinihingi sa inyo.": "Asking you for something.", "URGENT: Na-lock ang account mo. Click http://bit.ly/gcash-verify at ibigay ang OTP ngayon din.": "URGENT: Your account is locked. Click http://bit.ly/gcash-verify and give the OTP right now.", "Lola, nasa bahay na po ako mamaya. Magdadala ako ng ulam. Ingat po!": "Lola, I will be home later. I will bring food. Take care!", "Tumawag po ang nagpakilalang taga-bangko. Hinihingi niya ang OTP ko at minamadali ako agad.": "A caller said he was from the bank. He asks for my OTP and is rushing me.", "Bukas ang awtomatikong pagsuri.": "Automatic checking is on.", "Sarado ang awtomatikong pagsuri.": "Automatic checking is off.", "May bagong SMS. Sinuri na ni APPo.": "New SMS. APPo already checked it.", "APPo sa Facebook": "APPo on Facebook", "Nasa sulok si APPo. I-tap siya para sa tulong.": "APPo stays in the corner. Tap APPo for help.", "Subukan": "Try it", "Totoong app: Android, kailangan ng permiso. iPhone, share sheet.": "Real app: Android needs permission. iPhone uses the share sheet.", "Kausapin si APPo": "Talk to APPo", "Pumili ng tanong o mag-type. (Sample na sagot)": "Pick a question or type. (Sample answers)", "Magandang araw po! Ano ang gusto ninyong malaman? Pumili sa ibaba.": "Hello! What would you like to know? Pick below.", "Mag-video call": "Video call", "Scam ba ito?": "Is it a scam?", "Mag-share ng litrato": "Share a photo", "Mag-message": "Send a message", "Totoo ba ang balita?": "Is the news true?", "Hindi dapat i-post": "Do not post", "I-block ang nanggugulo": "Block a troublemaker", "Paano mag-video call sa pamilya?": "How do I video call my family?", "Paano ko malalaman kung scam ang post o mensahe?": "How do I know if a post or message is a scam?", "Paano mag-share ng litrato?": "How do I share a photo?", "Ano ang ibig sabihin ng Like, Share, at Comment?": "What do Like, Share, and Comment mean?", "Paano mag-message sa pamilya ko?": "How do I message my family?", "Paano malalaman kung totoo ang balita?": "How do I know if news is true?", "Ano ang hindi dapat ibahagi online?": "What should I not share online?", "Paano i-block ang nanggugulo?": "How do I block someone who is bothering me?", "Buksan ang Messenger.": "Open Messenger.", "Piliin ang pangalan ng taong tatawagan.": "Choose the name of the person to call.", "I-tap ang icon ng video camera sa itaas.": "Tap the video camera icon at the top.", "Hintayin silang sumagot. Ang pulang button ay pangtapos ng tawag.": "Wait for them to answer. The red button ends the call.", "Kailangan ng internet.": "You need internet.", "May pinapapindot na link o pinapa-install na app? Mag-ingat.": "A link to tap or an app to install? Be careful.", "Humihingi ng code, password, o pera? Huwag magbigay.": "Asking for a code, password, or money? Do not give it.", "Minamadali kayo o may “panalo” na hindi sinalihan? Scam ito.": "Rushing you, or a “win” you never entered? It is a scam.", "Mag-ingat po palagi.": "Always be careful.", "I-tap ang “Ano’ng iniisip mo?” sa itaas.": "Tap “What’s on your mind?” at the top.", "I-tap ang Photo, tapos pumili ng litrato.": "Tap Photo, then pick a picture.", "Piliin kung sino ang makakakita, halimbawa Friends lang.": "Choose who can see it, for example Friends only.", "I-tap ang Post.": "Tap Post.", "Baka bahagyang iba ang itsura.": "It may look a little different.", "Like: ipinapakita na gusto ninyo ito.": "Like: shows that you like it.", "Comment: sumusulat ng sagot sa post.": "Comment: write a reply to the post.", "Share: ipinapasa ang post sa iba.": "Share: pass the post on to others.", "Huwag mag-share kung hindi sigurado.": "Do not share if you are not sure.", "I-tap ang search at i-type ang pangalan ng kausap.": "Tap search and type the name of the person.", "Piliin ang pangalan, tapos isulat ang mensahe sa ibaba.": "Choose the name, then write your message at the bottom.", "Puwede ring i-tap ang mikropono para magsalita, tapos i-tap ang send.": "You can also tap the microphone to speak, then tap send.", "Tingnan kung sino ang nag-post. Opisyal ba ang page?": "Check who posted it. Is the page official?", "Tingnan ang petsa. Baka luma na ang balita.": "Check the date. The news may be old.", "Hanapin kung may ibang kilalang news source na nag-uulat nito.": "See if other known news sources report it too.", "Mag-ingat sa post na sobrang madiin o nagsasabing “i-share agad!”. Kung duda, huwag i-share.": "Be careful with posts that are too pushy or say “share now!”. If in doubt, do not share.", "Huwag ibigay ang OTP, password, o PIN kahit kanino.": "Never give your OTP, password, or PIN to anyone.", "Huwag mag-post ng litrato ng ID, ATM card, o resibong may account number.": "Do not post photos of IDs, ATM cards, or receipts with account numbers.", "Huwag ilagay ang buong birthday, address, o kung kailan kayo wala sa bahay.": "Do not post your full birthday, address, or when you are away from home.", "Kung hindi sigurado, itanong muna sa pamilya.": "If you are not sure, ask family first.", "Buksan ang profile ng taong nanggugulo.": "Open the profile of the person bothering you.", "I-tap ang tatlong tuldok (…).": "Tap the three dots (…).", "Piliin ang Block, tapos kumpirmahin.": "Choose Block, then confirm.", "Kung scam o bastos ang ginagawa, piliin din ang Report.": "If it is a scam or rude, also choose Report.", "Suriin sa Safe Ba ’To?": "Check in Is This Safe?", "Hindi ko po sigurado ang sagot diyan mula sa sample na ito. Pumili po sa mga karaniwang tanong sa ibaba, o itanong sa pamilya.": "I am not sure about that from this sample. Pick a common question below, or ask family.", "Pumili po sa listahan o mag-type ng tanong.": "Please pick from the list or type a question.", "Bumalik sa APPo": "Back to APPo", "I-tap ang bilog na APPo sa sulok. Puwede itong hilahin.": "Tap the APPo circle in the corner. You can drag it.", "Balita Ngayon PH (sample)": "News Today PH (sample)", "BREAKING! Lahat ng senior citizen ay makakatanggap ng ₱10,000 sa susunod na linggo. Mag-register agad gamit ang link na ito: http://bit.ly/senior10k": "BREAKING! All senior citizens will receive ₱10,000 next week. Register now using this link: http://bit.ly/senior10k", "Jun-Jun, pamangkin (sample)": "Jun-Jun, nephew (sample)", "Kumain kami sa labas kanina. Ang saya ng pamilya!": "We ate out earlier. What a happy family!", "Kumain kami sa labas kanina.": "We ate out earlier.", "Ang saya ng pamilya!": "What a happy family!", "Masarap na champorado ngayong umaga! Gamitin ang malagkit na bigas at tablea. Pakuluan ng 20 minuto. Magluto po tayo!": "Delicious champorado this morning! Use sticky rice and tablea. Boil for 20 minutes. Let us cook!", "Basahin ang post": "Read the post", "Linawin ang text": "Clarify text", "Ipaliwanag": "Explain", "Safe ba ito?": "Is this safe?", "Tapos nang basahin": "Finished reading", "Ulitin": "Repeat", "A+ Palakihin": "A+ Enlarge", "A− Paliitin": "A− Shrink", "Mula sa": "From", "Sabi ng post, may ₱10,000 ang seniors. Baka scam ito. May link na hindi kilala.": "The post says seniors get ₱10,000. This may be a scam. It has an unknown link.", "Paraan ng pagluluto ng champorado. Walang hinihingi.": "A way to cook champorado. Nothing is being asked of you.", "Kuwento ng pamilya. Walang hinihingi.": "A family story. Nothing is being asked of you.", "Itanong sa pamilya bago pindutin.": "Ask family before tapping.", "Mag-ingat pa rin": "Stay careful", "Mag-ingat pa rin.": "Stay careful.", "Huwag munang pindutin ang link.": "Do not tap the link yet.", "Walang halatang palatandaan ng scam, pero mag-ingat pa rin.": "No obvious signs of a scam, but stay careful.", "Pinakamalaki na po ito.": "This is the biggest size.", "Pinakamaliit na po ito.": "This is the smallest size.", "Sige po, naitakda na ang laki ng text.": "Okay, the text size is set.", "Nabura na ang data.": "Data deleted.", "Naidagdag na po.": "Added.", "Isulat muna ang paalala.": "Please write the reminder first.", "Isulat muna ang pangalan.": "Please write the name first.", "Hindi available ang boses. Basahin na lang po ang text.": "Voice is not available. Please read the text.", "Pinalaki ko na po ang text. Pindutin ang Okay na kapag sapat na.": "I made the text bigger. Press Done when it is big enough.", "Settings at pag-aayos ng app": "Settings and app adjustments", "Awtomatikong suriin ang SMS": "Automatically check SMS", "Paliitin ang text": "Smaller text", "Isara ang camera": "Close camera", "Kunan ng litrato": "Take photo", "Pumili sa gallery": "Choose from gallery", "Pakinggan ang tulong": "Listen to help", "Buksan si APPo para sa tulong": "Open APPo for help", "APPo na tulong": "APPo help", "I-minimize sa sulok": "Minimize to corner", "Magtanong": "Ask", "Magtanong…": "Ask…", "Ipadala": "Send", "Mikropono": "Microphone", "Sample na kahon ng gamot": "Sample medicine box", "Halimbawa: itinuturo ang camera sa kahon ng gamot, kinukunan, at binabasa ni APPo": "Example: pointing the camera at a medicine box, taking a photo, and APPo reading it", "Hal. Bitamina C": "E.g. Vitamin C", "Hal. Uminom ng tubig": "E.g. Drink water", "Nakita ang paalala.": "Reminder seen."};
+const ENP=[[/^(Ene|Peb|Mar|Abr|May|Hun|Hul|Ago|Set|Okt|Nob|Dis) (\d+)$/,m=>({Ene:"Jan",Peb:"Feb",Mar:"Mar",Abr:"Apr",May:"May",Hun:"Jun",Hul:"Jul",Ago:"Aug",Set:"Sep",Okt:"Oct",Nob:"Nov",Dis:"Dec"}[m[1]])+" "+m[2]],[/^Susunod: (.+)$/,m=>'Next: '+enT(m[1])],[/^(\d+) sa (\d+) ang (tapos na|nakita)$/,m=>m[1]+' of '+m[2]+(m[3]=='nakita'?' seen':' done')],[/^Tinatayang ([\d.]+) oras ang tulog\.$/,m=>'About '+m[1]+' hours of sleep.'],[/^Post ni (.+)$/,m=>'Post by '+enT(m[1])],[/^Mula sa: (.+)$/,m=>'From: '+m[1]],[/^Flash: (bukas|sarado)$/,m=>'Flash: '+(m[1]=='bukas'?'on':'off')],[/^Tapos na: (.+)$/,m=>'Done: '+enT(m[1])],[/^(.+), (\d+:\d+(?:AM|PM))\. Nakita ang paalala$/,m=>enT(m[1])+', '+m[2]+'. Reminder seen'],[/^Magandang (Umaga|Tanghali|Hapon|Gabi),$/,m=>'Good '+{Umaga:'morning',Tanghali:'midday',Hapon:'afternoon',Gabi:'evening'}[m[1]]+',']];
+const TLP=[["Alaga sa Katawan", "Body Care"], ["Mga Paalala", "Reminders"], ["Mga paalala", "Reminders"], ["Magdagdag ng paalala", "Add reminder"], ["Magdagdag ng gamot", "Add meds"], ["Bagong paalala", "New reminder"], ["Bagong gamot", "New meds"], ["Nakita ang paalala", "Reminder seen"], ["Scam ba o hindi?", "Scam or not?"], ["Mataas ang panganib", "High risk"], ["Mukhang ligtas", "Looks safe"], ["Kahina-hinala", "Suspicious"], ["Bagong SMS", "New SMS"], ["Awtomatikong suriin", "Auto-check"], ["Ikuwento ang nangyari", "Tell what happened"], ["Mag-video call", "Video call"], ["Mag-share ng litrato", "Share a photo"], ["Buksan ang camera", "Open camera"], ["Palakihin ang text", "Bigger text"], ["Burahin ang data", "Delete data"], ["Tapos na lahat", "All done"], ["paalala", "reminder"], ["Paalala", "Reminder"], ["Gamot", "Meds"], ["gamot", "meds"], ["Alaga", "Care"], ["Tulog", "Sleep"], ["tulog", "sleep"], ["Matulog", "Bedtime"], ["Gumising", "Wake up"], ["Susunod", "Next"], ["Magsalita", "Speak"], ["Magsimula", "Start"], ["Isara", "Close"], ["Kanselahin", "Cancel"], ["I-save", "Save"], ["Pakinggan", "Listen"], ["Itigil", "Stop"], ["Palakihin", "Enlarge"], ["Paliitin", "Shrink"], ["Maliit", "Small"], ["Malaki", "Large"], ["Matingkad", "High contrast"], ["Suriin", "Check"], ["Subukan", "Try"], ["Ituro", "Point"], ["Kunan", "Snap"], ["Basahin", "Read"], ["tapos na", "done"], ["Naghihintay", "Waiting"]];
+function enT(s){if(EN[s]!==undefined)return EN[s];for(const[r,f]of ENP){const m=s.match(r);if(m)return f(m)}return s}
+function tlT(s){for(const[a,b]of TLP)s=s.split(a).join(b);return s}
+function tr(s){s=String(s);if(lang=='fil')return s;const k=s.trim();if(!k)return s;const ld=s.match(/^\s*/)[0],tl=s.match(/\s*$/)[0];let o;if(lang=='en'){o=enT(k);if(o==k&&k.includes('\n'))o=k.split('\n').map(l=>{const q=l.trim();return q?enT(q):l}).join('\n')}else o=tlT(k);return ld+o+tl}
+function spk(t){t=String(t).replace(/\.\./g,'.');if(lang=='fil')return t;const o=tr(t);return o!==t?o:t.split(/(?<=[.?!…])\s+/).map(x=>tr(x)).join(' ')}
+function tn(n){if(n._t!==undefined&&n.data!==n._t)n._o=n.data;else if(n._o===undefined)n._o=n.data;const o=tr(n._o);n._t=o;if(n.data!==o)n.data=o}
+function tat(e){for(const a of['aria-label','placeholder']){const v=e.getAttribute(a);if(v==null)continue;const k='_a'+a;if(e[k]===undefined||(e[k+'t']!==undefined&&v!==e[k+'t']))e[k]=v;const o=tr(e[k]);e[k+'t']=o;if(v!==o)e.setAttribute(a,o)}}
+function twalk(r){if(r.nodeType==3){tn(r);return}if(r.nodeType!=1)return;tat(r);const w=document.createTreeWalker(r,5);let n;while(n=w.nextNode()){if(n.nodeType==3){if(n.parentNode.tagName!='SCRIPT'&&n.parentNode.tagName!='STYLE')tn(n)}else tat(n)}}
+function applyLang(){twalk($('phone'));document.documentElement.lang=lang=='en'?'en':'fil'}
+function syncLang(){document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('sel',b.dataset.lang==lang))}
+new MutationObserver(ms=>{for(const m of ms){if(m.type=='characterData')tn(m.target);else m.addedNodes.forEach(twalk)}}).observe($('phone'),{childList:true,subtree:true,characterData:true});
+say(GREET);renderQP();icons();syncLang();renderInbox();renderMeds();renderRem();sleep();tab('home');
+</script></body></html>

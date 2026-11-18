@@ -1,0 +1,11 @@
+{
+  "name": "Remix Remix APPo",
+  "description": "Alalay sa araw-araw. Kasama sa bawat tanong. Mobile companion app for seniors with real voice and text-to-speech.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
